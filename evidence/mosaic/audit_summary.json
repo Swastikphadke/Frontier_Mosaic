@@ -1,0 +1,89 @@
+{
+  "audit_date": "2026-12-28",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "pytest": "9.2.0",
+    "mcp_sdk_version": "not_installed (external Linux review used mcp 1.29.0; T86 verifies 3-session-per-caller MCP stdio interop)",
+    "sqlite_journal_mode": "wal",
+    "sqlite_synchronous": "FULL (2)"
+  },
+  "backlog_audit": {
+    "total_tasks": 36,
+    "verified_complete_tasks": 34,
+    "verified_complete_ids": [
+      "W01", "W02", "W03", "W04", "W05", "W06", "W07", "W08", "W09", "W10",
+      "W11", "W12", "W13", "W14", "W15", "W16", "W17", "W18", "W19", "W20",
+      "W21", "W22", "W23", "W24", "W25", "W26", "W27", "W28", "W29", "W30",
+      "W31", "W32", "W33", "W34"
+    ],
+    "partially_implemented_tasks": 2,
+    "partially_implemented_details": {
+      "W35": "Storyboard, WebVTT captions, two-phase S5 post-booking choice, and 3-panel replay driver verified (T69, T80, T85); actual video file (.mp4/.webm) not yet recorded.",
+      "W36": "Local release hygiene, inventory, and secret scan verified (T68, T70); clean external checkout installation and external hackathon submission remain open pending user authorization."
+    }
+  },
+  "test_validation": {
+    "original_specs_t01_t70": 70,
+    "original_pytest_items": 73,
+    "new_adversarial_and_review_tests_t71_t87": 17,
+    "total_pytest_items": 90,
+    "passed": 90,
+    "failed": 0,
+    "skipped": 0
+  },
+  "mathematical_verification": {
+    "solvers_compared": [
+      "toolshield.mosaic.planner.select",
+      "toolshield.mosaic.checker.verify",
+      "evaluation.mosaic.native.select_native",
+      "independent_partition_oracle"
+    ],
+    "total_scenarios_evaluated": 519,
+    "total_candidate_policies_evaluated": 30281,
+    "four_way_disagreements": 0,
+    "suites": {
+      "named_core_and_heldout": {"cases": 16, "ready": 12, "infeasible": 4, "candidates": 188, "disagreements": 0},
+      "DEV_BAND": {"cases": 100, "ready": 42, "infeasible": 58, "candidates": 3901, "disagreements": 0},
+      "EVAL_BAND": {"cases": 101, "ready": 56, "infeasible": 45, "candidates": 7572, "disagreements": 0},
+      "EVAL_EITHER": {"cases": 101, "ready": 34, "infeasible": 67, "candidates": 7572, "disagreements": 0},
+      "EVAL_BOTH": {"cases": 101, "ready": 14, "infeasible": 87, "candidates": 7572, "disagreements": 0},
+      "EVAL_NONE": {"cases": 100, "ready": 98, "infeasible": 2, "candidates": 3476, "disagreements": 0}
+    }
+  },
+  "defects_discovered_and_corrected": {
+    "total_discovered": 17,
+    "total_corrected": 17,
+    "outstanding": 0,
+    "by_severity": {"P0": 9, "P1": 6, "P2": 2},
+    "items": [
+      {"id": "D01", "severity": "P1", "module": "toolshield/mosaic/store.py", "summary": "PRAGMA synchronous=NORMAL used instead of FULL", "test": "T71", "status": "FIXED"},
+      {"id": "D02", "severity": "P0", "module": "toolshield/mosaic/checker.py", "summary": "Checker ignored fabricated failure witnesses on INFEASIBLE decisions", "test": "T72", "status": "FIXED"},
+      {"id": "D03", "severity": "P0", "module": "toolshield/mosaic/checker.py", "summary": "Checker returned UNKNOWN instead of FAIL when UNKNOWN decision carried a plan or bad reason", "test": "T73", "status": "FIXED"},
+      {"id": "D04", "severity": "P1", "module": "toolshield/mosaic/checker.py", "summary": "Checker raised unhandled ContractError on INVALID contracts instead of returning PolicyCheck", "test": "T73", "status": "FIXED"},
+      {"id": "D05", "severity": "P0", "module": "toolshield/mosaic/service.py", "summary": "_verify_store_consistency missed tampered continuation.selected in CHOSEN and deleted accounting in DONE", "test": "T75", "status": "FIXED"},
+      {"id": "D06", "severity": "P0", "module": "toolshield/mosaic/service.py", "summary": "Pre-release revise from BOUND to HELD left private_actual identity in ticket table; suspended ticket allowed revise", "test": "T76", "status": "FIXED"},
+      {"id": "D07", "severity": "P1", "module": "toolshield/mosaic/stdio.py", "summary": "MCP stdio rewrote id=0 and string IDs to 1, rejected ping, and rejected null subfields in initialize/tools/list", "test": "T77", "status": "FIXED"},
+      {"id": "D08", "severity": "P0", "module": "evaluation/mosaic/observer.py", "summary": "Observer accepted unwrapped CLI responses when manifest.transport=='stdio'", "test": "T78", "status": "FIXED"},
+      {"id": "D09", "severity": "P0", "module": "evaluation/mosaic/compare.py", "summary": "Comparator trusted cached truth_all_valid flag in suite_summary.json instead of re-verifying worlds/<w>/truth.json", "test": "T79", "status": "FIXED"},
+      {"id": "D10", "severity": "P1", "module": "toolshield/mosaic/service.py", "summary": "Missing explicit recover() entrypoint recording MISSED_DUE_BARRIER_RECOVERED incident on overdue recovery", "test": "T81", "status": "FIXED"},
+      {"id": "D11", "severity": "P2", "module": "docs/mosaic/results.md, demo/mosaic/replay.py", "summary": "Prose errors on H1/H4 optimal switches in results.md, missing 3-panel formatter in replay.py, overstated W35/W36 completion", "test": "T74, T80", "status": "FIXED"},
+      {"id": "D12", "severity": "P0", "module": "evaluation/mosaic/compare.py, evaluation/mosaic/observer.py", "summary": "Comparator passed omitted S0 MOSAIC run (48/49), spurious private_job on held S2 when completed_worlds==0, and swapped public.jsonl A<->E / B<->G", "test": "T82", "status": "FIXED"},
+      {"id": "D13", "severity": "P0", "module": "toolshield/mosaic/service.py, evaluation/mosaic/controls.py", "summary": "service.prepare accepted caller-supplied check dict paired with unsafe ORD decision; TECH private_job only checked ticket token", "test": "T83", "status": "FIXED"},
+      {"id": "D14", "severity": "P0", "module": "evaluation/mosaic/run.py, toolshield/mosaic/stdio.py", "summary": "use_subprocess=(use_subprocess and idx==0) only ran world 0 in subprocess and did not record MCP session frames", "test": "T85, T86", "status": "FIXED"},
+      {"id": "D15", "severity": "P1", "module": "demo/mosaic/replay.py", "summary": "S5 choose-later picked branch before freezing booking and inferred public_audience_view status from truth.json", "test": "T85", "status": "FIXED"},
+      {"id": "D16", "severity": "P1", "module": "evaluation/mosaic/run.py, evaluation/mosaic/benchmark.py, demo/mosaic/replay.py", "summary": "Suite, benchmark, and demo CLIs overwrote existing output directories instead of refusing existing paths", "test": "T84", "status": "FIXED"},
+      {"id": "D17", "severity": "P2", "module": "tests/mosaic/test_audit_hardening.py, evaluation/mosaic/benchmark.py", "summary": "T74 only looped over 16 named cases instead of all 519 scenarios; audit_summary miscounted 11/5 vs 12/4 named cases; benchmark folded synthetic observer microbench into round total and lacked writer contribution isolation", "test": "T74, T87", "status": "FIXED"}
+    ]
+  },
+  "evidence_roots": {
+    "pilot": "evidence/mosaic/pilot/comparison.json",
+    "core": "evidence/mosaic/core/comparison.json",
+    "choice": "evidence/mosaic/choice/comparison.json",
+    "heldout": "evidence/mosaic/heldout/comparison.json",
+    "generated_original": "evidence/mosaic/generated/comparison.json",
+    "generated_v2_stratified": "evidence/mosaic_v2/generated/comparison.json",
+    "timing_original": "evidence/mosaic/timing/timing.json",
+    "timing_v2_rebuilt": "evidence/mosaic_v2/timing/timing.json"
+  }
+}

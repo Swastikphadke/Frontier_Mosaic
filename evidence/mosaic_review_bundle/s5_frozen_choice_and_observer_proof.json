@@ -1,0 +1,31 @@
+{
+  "checked_runs": 7,
+  "failures": [],
+  "observer_full_mcp_session_check": {
+    "tampered_catalog_failures": [
+      "MCP_SESSION_CATALOG_MISMATCH:A:BOOKER"
+    ],
+    "tampered_catalog_verdict": "FAIL",
+    "untampered_s0_verdict": "PASS"
+  },
+  "s5_frozen_booking_identical_before_both_choices": true,
+  "s5_frozen_booking_view": {
+    "slot_groups": {
+      "09": [
+        "A",
+        "B",
+        "E",
+        "G"
+      ],
+      "11": [
+        "C",
+        "D",
+        "F",
+        "H"
+      ]
+    },
+    "stage": "BOOKED_FROZEN_BEFORE_CHOICE"
+  },
+  "suite_verdict": "PASS",
+  "v": 1
+}

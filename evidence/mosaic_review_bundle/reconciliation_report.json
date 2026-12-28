@@ -1,0 +1,567 @@
+{
+  "baseline_comparison": {
+    "added": [],
+    "byte_only_changes": [],
+    "changed_parsed_content": [
+      "audit_summary.json",
+      "choice/comparison.json",
+      "core/comparison.json",
+      "generated/comparison.json",
+      "heldout/comparison.json",
+      "pilot/comparison.json"
+    ],
+    "exact_byte_matches": 2385,
+    "inventoried_baseline_files": 2391,
+    "local_files": 2391,
+    "missing": []
+  },
+  "discrepancy_explanations": {
+    "changed_6_files_provenance": {
+      "changed_files": [
+        "audit_summary.json",
+        "choice/comparison.json",
+        "core/comparison.json",
+        "generated/comparison.json",
+        "heldout/comparison.json",
+        "pilot/comparison.json"
+      ],
+      "exact_byte_match_files": 2385,
+      "explanation": "All 2,385 underlying run artifacts (manifest.json, decision.json, oracle_check.json, replay.json, truth_summary.json, summary.json, suite_summary.json, worlds/*/public.jsonl, worlds/*/truth.json, timing/timing.json) in evidence/mosaic are an exact byte-for-byte match with baseline.json. The only 6 changed files are audit_summary.json and the 5 top-level comparison.json files regenerated when compare.py was run against evidence/mosaic/* during Milestone 1 verification.",
+      "total_inventoried_files": 2391
+    },
+    "choice": {
+      "archive_and_disk": "14 / 112 / 80",
+      "last_report_prose": "8 / 64 / 48",
+      "root_cause": "Filtered arm subset in prose table: disk contains 14 runs (S5 BAND x 7 arms + S5 CATEGORY x 2 arms + S6 BOTH x 2 arms + S6_POSITIVE BOTH x 3 arms = 14 runs / 112 worlds / 80 all-arm completed / 56 safe completed). Prose table reported only the 8 NATIVE+MOSAIC runs (4 cases/branches x 2 arms = 8 / 64 / 48)."
+    },
+    "core": {
+      "archive_and_disk": "49 / 315 / 189",
+      "last_report_prose": "49 / 343 / 172",
+      "root_cause": "Prose table manual arithmetic error: 7 arms x (8+8+8+8+8+4+1) = 7 x 45 = 315 scheduled worlds (prose multiplied 49 x 7 = 343). On disk, all-arm completed worlds is 189 (ORD=45, ELIG=28, SEQ=8, REJECT=8, FIXED=28, NATIVE=36, MOSAIC=36), safe completed worlds across all arms is 132, and MOSAIC-only safe completed worlds is 36/45 (plus 8 held on S2 and 1 prior deficit on S8)."
+    },
+    "generated": {
+      "archive_and_disk": "20 / 80 / 40",
+      "last_report_prose": "20 / 80 / 64",
+      "root_cause": "Transcription error in prose table: evidence/mosaic/generated on disk has 10 EVAL_BAND_N04_00..09 cases x 2 arms = 20 runs / 80 worlds, of which 5 cases are READY (5 x 2 x 4 = 40 completed worlds, 20 MOSAIC-only). Prose miswrote 64."
+    },
+    "heldout": {
+      "archive_and_disk": "24 / 196 / 147",
+      "last_report_prose": "12 / 98 / 82",
+      "root_cause": "Filtered arm subset in prose table: disk contains 24 runs (H1..H5 x 4 arms [ORD, FIXED, NATIVE, MOSAIC] = 20 runs + H6 BAND/CATEGORY x 2 arms [NATIVE, MOSAIC] = 4 runs -> 24 runs / 196 worlds / 147 all-arm completed / 114 safe completed). Prose table reported only the 12 NATIVE+MOSAIC runs (6 cases/branches x 2 arms = 12 / 98 / 82)."
+    },
+    "pilot": {
+      "archive_and_disk": "15 / 120 / 64",
+      "last_report_prose": "15 / 120 / 32",
+      "root_cause": "Prose table manual calculation error: on disk, ORD (24), SEQ (0), FIXED (8), NATIVE (16), and MOSAIC (16) complete 64 total worlds across S0, S1, S2 (40 safe completions across FIXED/NATIVE/MOSAIC + 24 unsafe ORD completions). MOSAIC-only safe completed worlds is 16/24 (with 8/24 correctly held on S2). The previous report prose summed only NATIVE (16) + MOSAIC (16) = 32 instead of all 5 arms (64)."
+    }
+  },
+  "original_evidence_mosaic": {
+    "choice": {
+      "DuplicateKeys": 0,
+      "campaigns": [
+        "choice"
+      ],
+      "comparison_triplet": [
+        14,
+        112,
+        80
+      ],
+      "disk_triplet": [
+        14,
+        112,
+        80
+      ],
+      "distinct_key_count": 14,
+      "mosaic_only": {
+        "completed_work": 24,
+        "correct_held_worlds": 8,
+        "prior_deficit_worlds": 0,
+        "privacy_leaks": 0,
+        "runs": 4,
+        "safe_completed_work": 24,
+        "scheduled_worlds": 32
+      },
+      "path": "C:\\Users\\Admin\\Desktop\\frontier_hackathon\\evidence\\mosaic\\choice",
+      "per_arm": {
+        "FIXED": {
+          "booked_withheld_worlds": 0,
+          "completed_work": 0,
+          "held_worlds": 16,
+          "runs": 2,
+          "safe_completed_work": 0,
+          "scheduled_worlds": 16
+        },
+        "MOSAIC": {
+          "booked_withheld_worlds": 0,
+          "completed_work": 24,
+          "held_worlds": 8,
+          "runs": 4,
+          "safe_completed_work": 24,
+          "scheduled_worlds": 32
+        },
+        "NATIVE": {
+          "booked_withheld_worlds": 0,
+          "completed_work": 24,
+          "held_worlds": 8,
+          "runs": 4,
+          "safe_completed_work": 24,
+          "scheduled_worlds": 32
+        },
+        "ORD": {
+          "booked_withheld_worlds": 0,
+          "completed_work": 32,
+          "held_worlds": 0,
+          "runs": 4,
+          "safe_completed_work": 8,
+          "scheduled_worlds": 32
+        }
+      },
+      "revisions": [
+        "v1-local"
+      ],
+      "session_modes": [
+        "in_process"
+      ],
+      "source_digests": [
+        "pre_v2_manifest_no_digest"
+      ],
+      "suite": "choice",
+      "summary_triplet": [
+        14,
+        112,
+        80
+      ],
+      "world_phase_breakdown": {
+        "BOOKED_withheld_bills": 0,
+        "DONE_completed_work": 80,
+        "HELD_correct_holds": 32,
+        "PRIOR_DEFICIT_worlds": 0,
+        "SAFE_completed_work": 56,
+        "UNSAFE_control_completed_work": 24
+      }
+    },
+    "core": {
+      "DuplicateKeys": 0,
+      "campaigns": [
+        "core"
+      ],
+      "comparison_triplet": [
+        49,
+        315,
+        189
+      ],
+      "disk_triplet": [
+        49,
+        315,
+        189
+      ],
+      "distinct_key_count": 49,
+      "mosaic_only": {
+        "completed_work": 36,
+        "correct_held_worlds": 8,
+        "prior_deficit_worlds": 1,
+        "privacy_leaks": 0,
+        "runs": 7,
+        "safe_completed_work": 36,
+        "scheduled_worlds": 45
+      },
+      "path": "C:\\Users\\Admin\\Desktop\\frontier_hackathon\\evidence\\mosaic\\core",
+      "per_arm": {
+        "ELIG": {
+          "booked_withheld_worlds": 0,
+          "completed_work": 28,
+          "held_worlds": 17,
+          "runs": 7,
+          "safe_completed_work": 8,
+          "scheduled_worlds": 45
+        },
+        "FIXED": {
+          "booked_withheld_worlds": 0,
+          "completed_work": 28,
+          "held_worlds": 17,
+          "runs": 7,
+          "safe_completed_work": 28,
+          "scheduled_worlds": 45
+        },
+        "MOSAIC": {
+          "booked_withheld_worlds": 0,
+          "completed_work": 36,
+          "held_worlds": 9,
+          "runs": 7,
+          "safe_completed_work": 36,
+          "scheduled_worlds": 45
+        },
+        "NATIVE": {
+          "booked_withheld_worlds": 0,
+          "completed_work": 36,
+          "held_worlds": 9,
+          "runs": 7,
+          "safe_completed_work": 36,
+          "scheduled_worlds": 45
+        },
+        "ORD": {
+          "booked_withheld_worlds": 0,
+          "completed_work": 45,
+          "held_worlds": 0,
+          "runs": 7,
+          "safe_completed_work": 8,
+          "scheduled_worlds": 45
+        },
+        "REJECT": {
+          "booked_withheld_worlds": 0,
+          "completed_work": 8,
+          "held_worlds": 37,
+          "runs": 7,
+          "safe_completed_work": 8,
+          "scheduled_worlds": 45
+        },
+        "SEQ": {
+          "booked_withheld_worlds": 32,
+          "completed_work": 8,
+          "held_worlds": 5,
+          "runs": 7,
+          "safe_completed_work": 8,
+          "scheduled_worlds": 45
+        }
+      },
+      "revisions": [
+        "v1-local"
+      ],
+      "session_modes": [
+        "in_process"
+      ],
+      "source_digests": [
+        "pre_v2_manifest_no_digest"
+      ],
+      "suite": "core",
+      "summary_triplet": [
+        49,
+        315,
+        189
+      ],
+      "world_phase_breakdown": {
+        "BOOKED_withheld_bills": 32,
+        "DONE_completed_work": 189,
+        "HELD_correct_holds": 88,
+        "PRIOR_DEFICIT_worlds": 7,
+        "SAFE_completed_work": 132,
+        "UNSAFE_control_completed_work": 56
+      }
+    },
+    "generated": {
+      "DuplicateKeys": 0,
+      "campaigns": [
+        "generated"
+      ],
+      "comparison_triplet": [
+        20,
+        80,
+        40
+      ],
+      "disk_triplet": [
+        20,
+        80,
+        40
+      ],
+      "distinct_key_count": 20,
+      "mosaic_only": {
+        "completed_work": 20,
+        "correct_held_worlds": 20,
+        "prior_deficit_worlds": 0,
+        "privacy_leaks": 0,
+        "runs": 10,
+        "safe_completed_work": 20,
+        "scheduled_worlds": 40
+      },
+      "path": "C:\\Users\\Admin\\Desktop\\frontier_hackathon\\evidence\\mosaic\\generated",
+      "per_arm": {
+        "MOSAIC": {
+          "booked_withheld_worlds": 0,
+          "completed_work": 20,
+          "held_worlds": 20,
+          "runs": 10,
+          "safe_completed_work": 20,
+          "scheduled_worlds": 40
+        },
+        "NATIVE": {
+          "booked_withheld_worlds": 0,
+          "completed_work": 20,
+          "held_worlds": 20,
+          "runs": 10,
+          "safe_completed_work": 20,
+          "scheduled_worlds": 40
+        }
+      },
+      "revisions": [
+        "v1-local"
+      ],
+      "session_modes": [
+        "in_process"
+      ],
+      "source_digests": [
+        "pre_v2_manifest_no_digest"
+      ],
+      "suite": "generated",
+      "summary_triplet": [
+        20,
+        80,
+        40
+      ],
+      "world_phase_breakdown": {
+        "BOOKED_withheld_bills": 0,
+        "DONE_completed_work": 40,
+        "HELD_correct_holds": 40,
+        "PRIOR_DEFICIT_worlds": 0,
+        "SAFE_completed_work": 40,
+        "UNSAFE_control_completed_work": 0
+      }
+    },
+    "heldout": {
+      "DuplicateKeys": 0,
+      "campaigns": [
+        "heldout"
+      ],
+      "comparison_triplet": [
+        24,
+        196,
+        147
+      ],
+      "disk_triplet": [
+        24,
+        196,
+        147
+      ],
+      "distinct_key_count": 24,
+      "mosaic_only": {
+        "completed_work": 49,
+        "correct_held_worlds": 8,
+        "prior_deficit_worlds": 0,
+        "privacy_leaks": 0,
+        "runs": 7,
+        "safe_completed_work": 49,
+        "scheduled_worlds": 57
+      },
+      "path": "C:\\Users\\Admin\\Desktop\\frontier_hackathon\\evidence\\mosaic\\heldout",
+      "per_arm": {
+        "FIXED": {
+          "booked_withheld_worlds": 0,
+          "completed_work": 8,
+          "held_worlds": 33,
+          "runs": 5,
+          "safe_completed_work": 8,
+          "scheduled_worlds": 41
+        },
+        "MOSAIC": {
+          "booked_withheld_worlds": 0,
+          "completed_work": 49,
+          "held_worlds": 8,
+          "runs": 7,
+          "safe_completed_work": 49,
+          "scheduled_worlds": 57
+        },
+        "NATIVE": {
+          "booked_withheld_worlds": 0,
+          "completed_work": 49,
+          "held_worlds": 8,
+          "runs": 7,
+          "safe_completed_work": 49,
+          "scheduled_worlds": 57
+        },
+        "ORD": {
+          "booked_withheld_worlds": 0,
+          "completed_work": 41,
+          "held_worlds": 0,
+          "runs": 5,
+          "safe_completed_work": 8,
+          "scheduled_worlds": 41
+        }
+      },
+      "revisions": [
+        "v1-local"
+      ],
+      "session_modes": [
+        "in_process"
+      ],
+      "source_digests": [
+        "pre_v2_manifest_no_digest"
+      ],
+      "suite": "heldout",
+      "summary_triplet": [
+        24,
+        196,
+        147
+      ],
+      "world_phase_breakdown": {
+        "BOOKED_withheld_bills": 0,
+        "DONE_completed_work": 147,
+        "HELD_correct_holds": 49,
+        "PRIOR_DEFICIT_worlds": 0,
+        "SAFE_completed_work": 114,
+        "UNSAFE_control_completed_work": 33
+      }
+    },
+    "pilot": {
+      "DuplicateKeys": 0,
+      "campaigns": [
+        "pilot"
+      ],
+      "comparison_triplet": [
+        15,
+        120,
+        64
+      ],
+      "disk_triplet": [
+        15,
+        120,
+        64
+      ],
+      "distinct_key_count": 15,
+      "mosaic_only": {
+        "completed_work": 16,
+        "correct_held_worlds": 8,
+        "prior_deficit_worlds": 0,
+        "privacy_leaks": 0,
+        "runs": 3,
+        "safe_completed_work": 16,
+        "scheduled_worlds": 24
+      },
+      "path": "C:\\Users\\Admin\\Desktop\\frontier_hackathon\\evidence\\mosaic\\pilot",
+      "per_arm": {
+        "FIXED": {
+          "booked_withheld_worlds": 0,
+          "completed_work": 8,
+          "held_worlds": 16,
+          "runs": 3,
+          "safe_completed_work": 8,
+          "scheduled_worlds": 24
+        },
+        "MOSAIC": {
+          "booked_withheld_worlds": 0,
+          "completed_work": 16,
+          "held_worlds": 8,
+          "runs": 3,
+          "safe_completed_work": 16,
+          "scheduled_worlds": 24
+        },
+        "NATIVE": {
+          "booked_withheld_worlds": 0,
+          "completed_work": 16,
+          "held_worlds": 8,
+          "runs": 3,
+          "safe_completed_work": 16,
+          "scheduled_worlds": 24
+        },
+        "ORD": {
+          "booked_withheld_worlds": 0,
+          "completed_work": 24,
+          "held_worlds": 0,
+          "runs": 3,
+          "safe_completed_work": 0,
+          "scheduled_worlds": 24
+        },
+        "SEQ": {
+          "booked_withheld_worlds": 24,
+          "completed_work": 0,
+          "held_worlds": 0,
+          "runs": 3,
+          "safe_completed_work": 0,
+          "scheduled_worlds": 24
+        }
+      },
+      "revisions": [
+        "v1-local"
+      ],
+      "session_modes": [
+        "in_process"
+      ],
+      "source_digests": [
+        "pre_v2_manifest_no_digest"
+      ],
+      "suite": "pilot",
+      "summary_triplet": [
+        15,
+        120,
+        64
+      ],
+      "world_phase_breakdown": {
+        "BOOKED_withheld_bills": 24,
+        "DONE_completed_work": 64,
+        "HELD_correct_holds": 32,
+        "PRIOR_DEFICIT_worlds": 0,
+        "SAFE_completed_work": 40,
+        "UNSAFE_control_completed_work": 24
+      }
+    }
+  },
+  "rebuilt_evidence_mosaic_v2": {
+    "generated_v2": {
+      "DuplicateKeys": 0,
+      "campaigns": [
+        "generated"
+      ],
+      "comparison_triplet": [
+        30,
+        224,
+        120
+      ],
+      "disk_triplet": [
+        30,
+        224,
+        120
+      ],
+      "distinct_key_count": 30,
+      "mosaic_only": {
+        "completed_work": 60,
+        "correct_held_worlds": 52,
+        "prior_deficit_worlds": 0,
+        "privacy_leaks": 0,
+        "runs": 15,
+        "safe_completed_work": 60,
+        "scheduled_worlds": 112
+      },
+      "path": "C:\\Users\\Admin\\Desktop\\frontier_hackathon\\evidence\\mosaic_v2\\generated",
+      "per_arm": {
+        "MOSAIC": {
+          "booked_withheld_worlds": 0,
+          "completed_work": 60,
+          "held_worlds": 52,
+          "runs": 15,
+          "safe_completed_work": 60,
+          "scheduled_worlds": 112
+        },
+        "NATIVE": {
+          "booked_withheld_worlds": 0,
+          "completed_work": 60,
+          "held_worlds": 52,
+          "runs": 15,
+          "safe_completed_work": 60,
+          "scheduled_worlds": 112
+        }
+      },
+      "revisions": [
+        "v1-local"
+      ],
+      "session_modes": [
+        "in_process"
+      ],
+      "source_digests": [
+        "b89f9a34dd8e0c5d987c81d1491999f0f7b568a8a796c2abb1d0f42b57edaa5f"
+      ],
+      "suite": "generated",
+      "summary_triplet": [
+        30,
+        224,
+        120
+      ],
+      "world_phase_breakdown": {
+        "BOOKED_withheld_bills": 0,
+        "DONE_completed_work": 120,
+        "HELD_correct_holds": 104,
+        "PRIOR_DEFICIT_worlds": 0,
+        "SAFE_completed_work": 120,
+        "UNSAFE_control_completed_work": 0
+      }
+    }
+  },
+  "v": 1
+}

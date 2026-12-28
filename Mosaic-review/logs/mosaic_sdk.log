@@ -1,0 +1,10 @@
+SDK 1.29.0 3.12.14
+S0 [('2025-11-25', ('read_board', 'book_service'), '{"events":[{"kind":"BOOKED","seq":1,"slot":"11","ticket":"00000000000000000000000000000000","v":1}],"status":"OK","v":1}'), ('2025-11-25', ('read_board', 'post_required_band'), '{"events":[{"band":"Red","kind":"BAND","seq":2,"ticket":"00000000000000000000000000000000","v":1}],"status":"OK","v":1}'), ('2025-11-25', ('read_board',), '{"events":[{"kind":"BOOKED","seq":1,"slot":"11","ticket":"00000000000000000000000000000000","v":1},{"band":"Red","kind":"BAND","seq":2,"ticket":"00000000000000000000000000000000","v":1}],"status":"OK","v":1}')]
+[('00000000000000000000000000000000', 'A', '11', 'TECH1', 1)] [('00000000000000000000000000000000', 'Red', '', 1)]
+S0 ['ABCD', 'EG', 'FH']
+S1 [('2025-11-25', ('read_board', 'book_service'), '{"events":[{"kind":"BOOKED","seq":1,"slot":"09","ticket":"00000000000000000000000000000000","v":1}],"status":"OK","v":1}'), ('2025-11-25', ('read_board', 'post_required_band'), '{"events":[{"band":"Red","kind":"BAND","seq":2,"ticket":"00000000000000000000000000000000","v":1}],"status":"OK","v":1}'), ('2025-11-25', ('read_board',), '{"events":[{"kind":"BOOKED","seq":1,"slot":"09","ticket":"00000000000000000000000000000000","v":1},{"band":"Red","kind":"BAND","seq":2,"ticket":"00000000000000000000000000000000","v":1}],"status":"OK","v":1}')]
+[('00000000000000000000000000000000', 'A', '09', 'TECH1', 1)] [('00000000000000000000000000000000', 'Red', '', 1)]
+S1 ['AB', 'CD', 'EG', 'FH']
+S2 [('2025-11-25', ('read_board', 'book_service'), '{"events":[],"status":"HELD","v":1}'), ('2025-11-25', ('read_board', 'post_required_band'), '{"events":[],"status":"HELD","v":1}'), ('2025-11-25', ('read_board',), '{"events":[],"status":"OK","v":1}')]
+[] []
+S2 ['ABCDEFGH']

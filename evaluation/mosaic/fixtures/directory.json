@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "rows": [
+    {"id": "A", "prior": "ALL", "band": "Red", "preferred": "09", "options": [{"slot": "09", "cost": 0}, {"slot": "11", "cost": 1}], "category": "X"},
+    {"id": "B", "prior": "ALL", "band": "Red", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}], "category": "Y"},
+    {"id": "C", "prior": "ALL", "band": "Red", "preferred": "11", "options": [{"slot": "11", "cost": 0}], "category": "X"},
+    {"id": "D", "prior": "ALL", "band": "Red", "preferred": "11", "options": [{"slot": "11", "cost": 0}], "category": "X"},
+    {"id": "E", "prior": "ALL", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}], "category": "X"},
+    {"id": "F", "prior": "ALL", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}, {"slot": "11", "cost": 1}], "category": "Y"},
+    {"id": "G", "prior": "ALL", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}], "category": "Y"},
+    {"id": "H", "prior": "ALL", "band": "Blue", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}], "category": "Y"}
+  ]
+}

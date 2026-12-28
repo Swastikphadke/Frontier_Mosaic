@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "toolshield-mosaic"
+version = "1.0.0"
+description = "ToolShield Mosaic: Counterfactual multi-agent confidentiality planner, independent bitmask checker, transactional SQLite WAL service, and standalone wire observer"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+mcp = ["mcp>=1.29.0"]
+
+[project.scripts]
+toolshield = "toolshield.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["toolshield*", "evaluation*", "demo*"]
+
+[tool.setuptools.package-data]
+"evaluation.mosaic" = ["fixtures/*.json"]
+"demo.mosaic" = ["*.md", "*.vtt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/mosaic"]

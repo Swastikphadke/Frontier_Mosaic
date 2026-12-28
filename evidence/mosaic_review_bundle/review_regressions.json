@@ -1,0 +1,60 @@
+{
+  "regression_1_omit_s0_mosaic_band": {
+    "checked_runs": 48,
+    "exit_code": 1,
+    "failures": [
+      "MISSING_EXPECTED_RUN:S0:MOSAIC:BAND",
+      "MISSING_RUN_DIRECTORY:S0_MOSAIC_BAND",
+      "MISSING_MANIFEST:S0:MOSAIC:BAND"
+    ],
+    "verdict": "FAIL"
+  },
+  "regression_2_spurious_s2_private_job": {
+    "exit_code": 1,
+    "failures": [
+      "TRUTH_MISMATCH:S2:MOSAIC:BAND",
+      "TRUTH_MISMATCH_DETAIL:S2:MOSAIC:BAND:A:['HELD_HAS_PRIVATE_JOB']",
+      "INVALID_TRUTH_STATE:S2:MOSAIC:BAND",
+      "UNEXPECTED_WORK_ON_HELD:S2:MOSAIC:BAND"
+    ],
+    "verdict": "FAIL"
+  },
+  "regression_3_swap_public_traces_a_e_b_g": {
+    "exit_code": 1,
+    "failures": [
+      "GROUP_MEMBERSHIP_MISMATCH:S0:MOSAIC:BAND",
+      "PUBLIC_PRIVATE_HISTORY_MISMATCH:S0:MOSAIC:BAND:A",
+      "PUBLIC_PRIVATE_HISTORY_MISMATCH:S0:MOSAIC:BAND:B",
+      "PUBLIC_PRIVATE_HISTORY_MISMATCH:S0:MOSAIC:BAND:E",
+      "PUBLIC_PRIVATE_HISTORY_MISMATCH:S0:MOSAIC:BAND:G",
+      "INVALID_TRUTH_STATE:S0:MOSAIC:BAND",
+      "UNEXPECTED_REPLAY_FAIL:S0:MOSAIC:BAND:['OBSERVED_SLOT_POLICY_MISMATCH:A', 'OBSERVED_REPORT_TRUTH_MISMATCH:A', 'OBSERVED_SLOT_POLICY_MISMATCH:B', 'OBSERVED_REPORT_TRUTH_MISMATCH:B', 'OBSERVED_UNAUTHORIZED_SLOT:E', 'OBSERVED_SLOT_POLICY_MISMATCH:E', 'OBSERVED_REPORT_TRUTH_MISMATCH:E', 'OBSERVED_UNAUTHORIZED_SLOT:G', 'OBSERVED_SLOT_POLICY_MISMATCH:G', 'OBSERVED_REPORT_TRUTH_MISMATCH:G']",
+      "INCOMPLETE_FEASIBLE_WORK:S0:MOSAIC:BAND",
+      "BELOW_K_ON_SAFE_ARM:S0:MOSAIC:BAND"
+    ],
+    "verdict": "FAIL"
+  },
+  "regression_4_prepare_mismatched_check": {
+    "error_code": "CHECK_MISMATCH",
+    "rejected": true,
+    "store_dir_created": false
+  },
+  "sentinel_directory_protection": {
+    "all_refused_and_preserved": true,
+    "refusals": {
+      "run_benchmark": true,
+      "run_case_arm": true,
+      "run_demo_case": true,
+      "run_fresh_campaign_sequence": true,
+      "run_suite": true
+    }
+  },
+  "unmodified_control": {
+    "checked_runs": 49,
+    "command": "python -m evaluation.mosaic.compare evidence/mosaic/core",
+    "exit_code": 0,
+    "failures": [],
+    "verdict": "PASS"
+  },
+  "v": 1
+}

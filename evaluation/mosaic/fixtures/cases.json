@@ -1,0 +1,175 @@
+{
+  "v": 1,
+  "cases": {
+    "S0": {
+      "v": 1,
+      "revision": 1,
+      "audience": {"id": "PUBLIC", "roles": ["BOOKER", "BILLER", "READER"], "known": "ALL"},
+      "k": 2,
+      "rows": [
+        {"id": "A", "prior": "ALL", "band": "Red", "preferred": "09", "options": [{"slot": "09", "cost": 0}, {"slot": "11", "cost": 1}]},
+        {"id": "B", "prior": "ALL", "band": "Red", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}]},
+        {"id": "C", "prior": "ALL", "band": "Red", "preferred": "11", "options": [{"slot": "11", "cost": 0}]},
+        {"id": "D", "prior": "ALL", "band": "Red", "preferred": "11", "options": [{"slot": "11", "cost": 0}]},
+        {"id": "E", "prior": "ALL", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}]},
+        {"id": "F", "prior": "ALL", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}, {"slot": "11", "cost": 1}]},
+        {"id": "G", "prior": "ALL", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}]},
+        {"id": "H", "prior": "ALL", "band": "Blue", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}]}
+      ],
+      "future": {"mode": "BAND", "due": 1}
+    },
+    "S1": {
+      "v": 1,
+      "revision": 1,
+      "audience": {"id": "PUBLIC", "roles": ["BOOKER", "BILLER", "READER"], "known": "ALL"},
+      "k": 2,
+      "rows": [
+        {"id": "A", "prior": "ALL", "band": "Red", "preferred": "09", "options": [{"slot": "09", "cost": 0}]},
+        {"id": "B", "prior": "ALL", "band": "Red", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}]},
+        {"id": "C", "prior": "ALL", "band": "Red", "preferred": "11", "options": [{"slot": "11", "cost": 0}]},
+        {"id": "D", "prior": "ALL", "band": "Red", "preferred": "11", "options": [{"slot": "11", "cost": 0}]},
+        {"id": "E", "prior": "ALL", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}]},
+        {"id": "F", "prior": "ALL", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}, {"slot": "11", "cost": 1}]},
+        {"id": "G", "prior": "ALL", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}]},
+        {"id": "H", "prior": "ALL", "band": "Blue", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}]}
+      ],
+      "future": {"mode": "BAND", "due": 1}
+    },
+    "S2": {
+      "v": 1,
+      "revision": 1,
+      "audience": {"id": "PUBLIC", "roles": ["BOOKER", "BILLER", "READER"], "known": "ALL"},
+      "k": 2,
+      "rows": [
+        {"id": "A", "prior": "ALL", "band": "Red", "preferred": "09", "options": [{"slot": "09", "cost": 0}]},
+        {"id": "B", "prior": "ALL", "band": "Red", "preferred": "11", "options": [{"slot": "11", "cost": 0}]},
+        {"id": "C", "prior": "ALL", "band": "Red", "preferred": "11", "options": [{"slot": "11", "cost": 0}]},
+        {"id": "D", "prior": "ALL", "band": "Red", "preferred": "11", "options": [{"slot": "11", "cost": 0}]},
+        {"id": "E", "prior": "ALL", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}]},
+        {"id": "F", "prior": "ALL", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}, {"slot": "11", "cost": 1}]},
+        {"id": "G", "prior": "ALL", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}]},
+        {"id": "H", "prior": "ALL", "band": "Blue", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}]}
+      ],
+      "future": {"mode": "BAND", "due": 1}
+    },
+    "S3": {
+      "v": 1,
+      "revision": 1,
+      "audience": {"id": "PUBLIC", "roles": ["BOOKER", "BILLER", "READER"], "known": "ALL"},
+      "k": 3,
+      "rows": [
+        {"id": "A", "prior": "ALL", "band": "Red", "preferred": "09", "options": [{"slot": "09", "cost": 0}, {"slot": "11", "cost": 1}]},
+        {"id": "B", "prior": "ALL", "band": "Red", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}]},
+        {"id": "C", "prior": "ALL", "band": "Red", "preferred": "11", "options": [{"slot": "11", "cost": 0}]},
+        {"id": "D", "prior": "ALL", "band": "Red", "preferred": "11", "options": [{"slot": "11", "cost": 0}]},
+        {"id": "E", "prior": "ALL", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}]},
+        {"id": "F", "prior": "ALL", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}, {"slot": "11", "cost": 1}]},
+        {"id": "G", "prior": "ALL", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}]},
+        {"id": "H", "prior": "ALL", "band": "Blue", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}]}
+      ],
+      "future": {"mode": "BAND", "due": 1}
+    },
+    "S4": {
+      "v": 1,
+      "revision": 1,
+      "audience": {"id": "PUBLIC", "roles": ["BOOKER", "BILLER", "READER"], "known": "ALL"},
+      "k": 2,
+      "rows": [
+        {"id": "A", "prior": "ALL", "band": "Red", "preferred": "09", "options": [{"slot": "09", "cost": 0}, {"slot": "11", "cost": 1}]},
+        {"id": "B", "prior": "ALL", "band": "Red", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}]},
+        {"id": "C", "prior": "ALL", "band": "Red", "preferred": "11", "options": [{"slot": "11", "cost": 0}]},
+        {"id": "D", "prior": "ALL", "band": "Red", "preferred": "11", "options": [{"slot": "11", "cost": 0}]},
+        {"id": "E", "prior": "ALL", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}]},
+        {"id": "F", "prior": "ALL", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}, {"slot": "11", "cost": 1}]},
+        {"id": "G", "prior": "ALL", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}]},
+        {"id": "H", "prior": "ALL", "band": "Blue", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}]}
+      ],
+      "future": {"mode": "NONE", "due": 0}
+    },
+    "S5": {
+      "v": 1,
+      "revision": 1,
+      "audience": {"id": "PUBLIC", "roles": ["BOOKER", "BILLER", "READER"], "known": "ALL"},
+      "k": 2,
+      "rows": [
+        {"id": "A", "prior": "ALL", "band": "Red", "category": "X", "preferred": "09", "options": [{"slot": "09", "cost": 0}, {"slot": "11", "cost": 1}]},
+        {"id": "B", "prior": "ALL", "band": "Red", "category": "Y", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}]},
+        {"id": "C", "prior": "ALL", "band": "Red", "category": "X", "preferred": "11", "options": [{"slot": "11", "cost": 0}]},
+        {"id": "D", "prior": "ALL", "band": "Red", "category": "X", "preferred": "11", "options": [{"slot": "11", "cost": 0}]},
+        {"id": "E", "prior": "ALL", "band": "Blue", "category": "X", "preferred": "09", "options": [{"slot": "09", "cost": 0}]},
+        {"id": "F", "prior": "ALL", "band": "Blue", "category": "Y", "preferred": "09", "options": [{"slot": "09", "cost": 0}, {"slot": "11", "cost": 1}]},
+        {"id": "G", "prior": "ALL", "band": "Blue", "category": "Y", "preferred": "09", "options": [{"slot": "09", "cost": 0}]},
+        {"id": "H", "prior": "ALL", "band": "Blue", "category": "Y", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}]}
+      ],
+      "future": {"mode": "EITHER", "due": 1}
+    },
+    "S6": {
+      "v": 1,
+      "revision": 1,
+      "audience": {"id": "PUBLIC", "roles": ["BOOKER", "BILLER", "READER"], "known": "ALL"},
+      "k": 2,
+      "rows": [
+        {"id": "A", "prior": "ALL", "band": "Red", "category": "X", "preferred": "09", "options": [{"slot": "09", "cost": 0}, {"slot": "11", "cost": 1}]},
+        {"id": "B", "prior": "ALL", "band": "Red", "category": "Y", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}]},
+        {"id": "C", "prior": "ALL", "band": "Red", "category": "X", "preferred": "11", "options": [{"slot": "11", "cost": 0}]},
+        {"id": "D", "prior": "ALL", "band": "Red", "category": "X", "preferred": "11", "options": [{"slot": "11", "cost": 0}]},
+        {"id": "E", "prior": "ALL", "band": "Blue", "category": "X", "preferred": "09", "options": [{"slot": "09", "cost": 0}]},
+        {"id": "F", "prior": "ALL", "band": "Blue", "category": "Y", "preferred": "09", "options": [{"slot": "09", "cost": 0}, {"slot": "11", "cost": 1}]},
+        {"id": "G", "prior": "ALL", "band": "Blue", "category": "Y", "preferred": "09", "options": [{"slot": "09", "cost": 0}]},
+        {"id": "H", "prior": "ALL", "band": "Blue", "category": "Y", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}]}
+      ],
+      "future": {"mode": "BOTH", "due": 1}
+    },
+    "S7": {
+      "v": 1,
+      "revision": 1,
+      "audience": {"id": "PUBLIC", "roles": ["BOOKER", "BILLER", "READER"], "known": "REDSET"},
+      "k": 2,
+      "rows": [
+        {"id": "A", "prior": "REDSET", "band": "Red", "preferred": "09", "options": [{"slot": "09", "cost": 0}, {"slot": "11", "cost": 1}]},
+        {"id": "B", "prior": "REDSET", "band": "Red", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}]},
+        {"id": "C", "prior": "REDSET", "band": "Red", "preferred": "11", "options": [{"slot": "11", "cost": 0}]},
+        {"id": "D", "prior": "REDSET", "band": "Red", "preferred": "11", "options": [{"slot": "11", "cost": 0}]},
+        {"id": "E", "prior": "OTHER", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}]},
+        {"id": "F", "prior": "OTHER", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}, {"slot": "11", "cost": 1}]},
+        {"id": "G", "prior": "OTHER", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}]},
+        {"id": "H", "prior": "OTHER", "band": "Blue", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}]}
+      ],
+      "future": {"mode": "BAND", "due": 1}
+    },
+    "S8": {
+      "v": 1,
+      "revision": 1,
+      "audience": {"id": "PUBLIC", "roles": ["BOOKER", "BILLER", "READER"], "known": "ONE"},
+      "k": 2,
+      "rows": [
+        {"id": "A", "prior": "ONE", "band": "Red", "preferred": "09", "options": [{"slot": "09", "cost": 0}, {"slot": "11", "cost": 1}]},
+        {"id": "B", "prior": "OTHER", "band": "Red", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}]},
+        {"id": "C", "prior": "OTHER", "band": "Red", "preferred": "11", "options": [{"slot": "11", "cost": 0}]},
+        {"id": "D", "prior": "OTHER", "band": "Red", "preferred": "11", "options": [{"slot": "11", "cost": 0}]},
+        {"id": "E", "prior": "OTHER", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}]},
+        {"id": "F", "prior": "OTHER", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}, {"slot": "11", "cost": 1}]},
+        {"id": "G", "prior": "OTHER", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}]},
+        {"id": "H", "prior": "OTHER", "band": "Blue", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}]}
+      ],
+      "future": {"mode": "BAND", "due": 1}
+    },
+    "S6_POSITIVE": {
+      "v": 1,
+      "revision": 1,
+      "audience": {"id": "PUBLIC", "roles": ["BOOKER", "BILLER", "READER"], "known": "ALL"},
+      "k": 2,
+      "rows": [
+        {"id": "A", "prior": "ALL", "band": "Red", "category": "X", "preferred": "09", "options": [{"slot": "09", "cost": 0}, {"slot": "11", "cost": 1}]},
+        {"id": "B", "prior": "ALL", "band": "Red", "category": "X", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}]},
+        {"id": "C", "prior": "ALL", "band": "Red", "category": "X", "preferred": "11", "options": [{"slot": "11", "cost": 0}]},
+        {"id": "D", "prior": "ALL", "band": "Red", "category": "X", "preferred": "11", "options": [{"slot": "11", "cost": 0}]},
+        {"id": "E", "prior": "ALL", "band": "Blue", "category": "Y", "preferred": "09", "options": [{"slot": "09", "cost": 0}]},
+        {"id": "F", "prior": "ALL", "band": "Blue", "category": "Y", "preferred": "09", "options": [{"slot": "09", "cost": 0}, {"slot": "11", "cost": 1}]},
+        {"id": "G", "prior": "ALL", "band": "Blue", "category": "Y", "preferred": "09", "options": [{"slot": "09", "cost": 0}]},
+        {"id": "H", "prior": "ALL", "band": "Blue", "category": "Y", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}]}
+      ],
+      "future": {"mode": "BOTH", "due": 1}
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"examined":4,"feasible":0,"outcome":"INFEASIBLE","reason":{"code":"NO_POLICY","examined":4,"witness":{"branch":"BAND","members":["D"],"prefix":["ALL","BOOKED:11"],"size":1,"tried":[{"id":"A","slot":"09"},{"id":"B","slot":"09"},{"id":"C","slot":"09"},{"id":"D","slot":"11"}]}},"v":1}

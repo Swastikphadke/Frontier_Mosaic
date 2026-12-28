@@ -1,0 +1,1 @@
+{"arm":"NATIVE","arm_outcome":"READY","branch":"NONE","case_id":"EVAL_NONE_N06_00","completed_worlds":6,"evidence_dir":"EVAL_NONE_N06_00_NATIVE_NONE","minimum_group_size":3,"oracle_outcome":"READY","replay_failures":[],"replay_verdict":"PASS","scheduled_worlds":6,"session_mode":"in_process","total_cost":0,"transport":"stdio","truth_all_valid":true,"v":1,"worst_cost":0}

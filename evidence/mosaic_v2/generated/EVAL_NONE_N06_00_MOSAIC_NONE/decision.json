@@ -1,0 +1,1 @@
+{"examined":8,"feasible":7,"outcome":"READY","plan":{"assignments":[{"id":"A","slot":"11"},{"id":"B","slot":"11"},{"id":"C","slot":"09"},{"id":"D","slot":"09"},{"id":"E","slot":"09"},{"id":"F","slot":"11"}],"branches":["NONE"],"revision":1,"total":0,"v":1,"worst":0},"v":1}

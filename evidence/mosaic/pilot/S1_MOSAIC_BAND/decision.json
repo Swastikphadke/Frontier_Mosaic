@@ -1,0 +1,1 @@
+{"examined":8,"feasible":2,"outcome":"READY","plan":{"assignments":[{"id":"A","slot":"09"},{"id":"B","slot":"09"},{"id":"C","slot":"11"},{"id":"D","slot":"11"},{"id":"E","slot":"09"},{"id":"F","slot":"11"},{"id":"G","slot":"09"},{"id":"H","slot":"11"}],"branches":["BAND"],"revision":1,"total":3,"v":1,"worst":2},"v":1}

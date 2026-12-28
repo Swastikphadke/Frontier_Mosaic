@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00.000 --> 00:15.000
+Eight customers could have called this service desk. The technician must know who needs help, while the booking and finance teams should never narrow the caller down to one person.
+
+00:15.000 --> 00:34.000
+Under ordinary per-call permissions in S0, four people book nine and four have a Red bill. When the second agent posts Red, only A matches both answers, and 11/Blue singles out H.
+
+00:34.000 --> 00:49.000
+A sequential runtime guard catches the leak after booking, but because selective refusal would also reveal A, it has to withhold billing across both groups, leaving all eight jobs unfinished.
+
+00:49.000 --> 01:09.000
+Mosaic plans the later bill before the first booking. It checks all 16 allowed schedules from public facts alone and selects AF at cost 2, verified by an independent bitmask checker.
+
+01:09.000 --> 01:31.000
+For caller A, Mosaic books slot 11, commits the private technician order for A, and binds the pending Red charge. A second finance session settles the truthful Red bill once.
+
+01:31.000 --> 01:51.000
+Running all eight callers in isolated copies and auditing raw wire bytes confirms 11/Red has four callers ABCD, 09/Blue has EG, and 11/Blue has FH, with all eight private jobs and bills verified.
+
+01:51.000 --> 02:12.000
+When A loses the 11 option in S1, a static Red-at-11 table fails completely. Mosaic replans to BF, moving B to 09 so A and B share 09/Red and all four groups keep two callers.
+
+02:12.000 --> 02:29.000
+When B also loses 09 in S2, all four legal schedules leave A alone at 09/Red. Mosaic certifies impossibility and holds uniformly before creating any appointment or job.
+
+02:29.000 --> 02:45.000
+In S5, when finance chooses between tariff band and support category after booking, BF keeps every group at size two in both branches, while S6 proves joint reporting is impossible.
+
+02:45.000 --> 02:55.000
+Under a declared roster and controlled outputs, ToolShield Mosaic protects the complete observable workflow across agents and sessions.

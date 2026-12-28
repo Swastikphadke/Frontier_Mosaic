@@ -1,0 +1,1 @@
+{"examined":8,"failures":[],"feasible":1,"optimal":{"assignments":[{"id":"A","slot":"11"},{"id":"B","slot":"11"},{"id":"C","slot":"09"},{"id":"D","slot":"09"},{"id":"E","slot":"09"},{"id":"F","slot":"11"}],"branches":["BAND"],"revision":1,"total":0,"v":1,"worst":0},"revision":1,"v":1,"verdict":"PASS"}

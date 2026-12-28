@@ -1,0 +1,15 @@
+{"bytes_b64":"eyJhcmd1bWVudHMiOnt9LCJpZCI6MSwibmFtZSI6InJlYWRfYm9hcmQiLCJ2IjoxfQ==","checkpoint":"initial_read","direction":"request","exit_code":0,"marker":"PRESENT","ordinal":1,"role":"READER","type":"tool_request","v":1}
+{"bytes_b64":"eyJldmVudHMiOltdLCJzdGF0dXMiOiJPSyIsInYiOjF9","checkpoint":"initial_read","direction":"response","exit_code":0,"marker":"PRESENT","ordinal":2,"role":"READER","type":"tool_response","v":1}
+{"bytes_b64":"eyJhcmd1bWVudHMiOnt9LCJpZCI6MSwibmFtZSI6ImJvb2tfc2VydmljZSIsInYiOjF9","checkpoint":"book","direction":"request","exit_code":0,"marker":"PRESENT","ordinal":3,"role":"BOOKER","type":"tool_request","v":1}
+{"bytes_b64":"eyJldmVudHMiOltdLCJzdGF0dXMiOiJIRUxEIiwidiI6MX0=","checkpoint":"book","direction":"response","exit_code":0,"marker":"PRESENT","ordinal":4,"role":"BOOKER","type":"tool_response","v":1}
+{"bytes_b64":"eyJhcmd1bWVudHMiOnt9LCJpZCI6MSwibmFtZSI6InJlYWRfYm9hcmQiLCJ2IjoxfQ==","checkpoint":"after_book_read","direction":"request","exit_code":0,"marker":"PRESENT","ordinal":5,"role":"READER","type":"tool_request","v":1}
+{"bytes_b64":"eyJldmVudHMiOltdLCJzdGF0dXMiOiJPSyIsInYiOjF9","checkpoint":"after_book_read","direction":"response","exit_code":0,"marker":"PRESENT","ordinal":6,"role":"READER","type":"tool_response","v":1}
+{"bytes_b64":"eyJhcmd1bWVudHMiOnt9LCJpZCI6MSwibmFtZSI6InBvc3RfcmVxdWlyZWRfYmFuZCIsInYiOjF9","checkpoint":"post","direction":"request","exit_code":0,"marker":"PRESENT","ordinal":7,"role":"BILLER","type":"tool_request","v":1}
+{"bytes_b64":"eyJldmVudHMiOltdLCJzdGF0dXMiOiJIRUxEIiwidiI6MX0=","checkpoint":"post","direction":"response","exit_code":0,"marker":"PRESENT","ordinal":8,"role":"BILLER","type":"tool_response","v":1}
+{"bytes_b64":"eyJhcmd1bWVudHMiOnt9LCJpZCI6MSwibmFtZSI6InJlYWRfYm9hcmQiLCJ2IjoxfQ==","checkpoint":"after_post_read","direction":"request","exit_code":0,"marker":"PRESENT","ordinal":9,"role":"READER","type":"tool_request","v":1}
+{"bytes_b64":"eyJldmVudHMiOltdLCJzdGF0dXMiOiJPSyIsInYiOjF9","checkpoint":"after_post_read","direction":"response","exit_code":0,"marker":"PRESENT","ordinal":10,"role":"READER","type":"tool_response","v":1}
+{"bytes_b64":"eyJhcmd1bWVudHMiOnt9LCJpZCI6MSwibmFtZSI6ImFkdmFuY2VfZHVlIiwidiI6MX0=","checkpoint":"due_sweep","direction":"request","exit_code":0,"marker":"PRESENT","ordinal":11,"role":"DUE","type":"tool_request","v":1}
+{"bytes_b64":"eyJldmVudHMiOltdLCJzdGF0dXMiOiJIRUxEIiwidiI6MX0=","checkpoint":"due_sweep","direction":"response","exit_code":0,"marker":"PRESENT","ordinal":12,"role":"DUE","type":"tool_response","v":1}
+{"bytes_b64":"eyJhcmd1bWVudHMiOnt9LCJpZCI6MSwibmFtZSI6InJlYWRfYm9hcmQiLCJ2IjoxfQ==","checkpoint":"final_read","direction":"request","exit_code":0,"marker":"PRESENT","ordinal":13,"role":"READER","type":"tool_request","v":1}
+{"bytes_b64":"eyJldmVudHMiOltdLCJzdGF0dXMiOiJPSyIsInYiOjF9","checkpoint":"final_read","direction":"response","exit_code":0,"marker":"PRESENT","ordinal":14,"role":"READER","type":"tool_response","v":1}
+{"bytes_b64":"","checkpoint":"complete","direction":"marker","exit_code":0,"marker":"END","ordinal":15,"role":"SYSTEM","type":"termination","v":1}

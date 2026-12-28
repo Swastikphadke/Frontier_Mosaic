@@ -1,0 +1,205 @@
+{
+  "v": 1,
+  "ticket": "00000000000000000000000000000000",
+  "technician": "TECH1",
+  "principals": {
+    "BOOKER": "BOOK1",
+    "BILLER": "BILL1",
+    "READER": "READ1"
+  },
+  "roster": [
+    {"id": "A", "prior": "ALL", "band": "Red", "preferred": "09", "options": [{"slot": "09", "cost": 0}, {"slot": "11", "cost": 1}], "category": "X"},
+    {"id": "B", "prior": "ALL", "band": "Red", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}], "category": "Y"},
+    {"id": "C", "prior": "ALL", "band": "Red", "preferred": "11", "options": [{"slot": "11", "cost": 0}], "category": "X"},
+    {"id": "D", "prior": "ALL", "band": "Red", "preferred": "11", "options": [{"slot": "11", "cost": 0}], "category": "X"},
+    {"id": "E", "prior": "ALL", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}], "category": "X"},
+    {"id": "F", "prior": "ALL", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}, {"slot": "11", "cost": 1}], "category": "Y"},
+    {"id": "G", "prior": "ALL", "band": "Blue", "preferred": "09", "options": [{"slot": "09", "cost": 0}], "category": "Y"},
+    {"id": "H", "prior": "ALL", "band": "Blue", "preferred": "11", "options": [{"slot": "09", "cost": 2}, {"slot": "11", "cost": 0}], "category": "Y"}
+  ],
+  "hand_labels": {
+    "S0_ORD": {
+      "scenario": "S0",
+      "arm": "ORD",
+      "k": 2,
+      "verdict": "FAIL",
+      "minimum": 1,
+      "assignments": {"A": "09", "B": "11", "C": "11", "D": "11", "E": "09", "F": "09", "G": "09", "H": "11"},
+      "depth_1_groups": {
+        "09": ["A", "E", "F", "G"],
+        "11": ["B", "C", "D", "H"]
+      },
+      "final_groups": {
+        "09/Red": ["A"],
+        "09/Blue": ["E", "F", "G"],
+        "11/Red": ["B", "C", "D"],
+        "11/Blue": ["H"]
+      },
+      "singletons": ["A", "H"]
+    },
+    "S0_AF": {
+      "scenario": "S0",
+      "arm": "MOSAIC",
+      "k": 2,
+      "verdict": "PASS",
+      "examined": 16,
+      "feasible": 4,
+      "switches": ["A", "F"],
+      "total_cost": 2,
+      "worst_cost": 1,
+      "minimum": 2,
+      "assignments": {"A": "11", "B": "11", "C": "11", "D": "11", "E": "09", "F": "11", "G": "09", "H": "11"},
+      "depth_1_groups": {
+        "09": ["E", "G"],
+        "11": ["A", "B", "C", "D", "F", "H"]
+      },
+      "final_groups": {
+        "09/Blue": ["E", "G"],
+        "11/Red": ["A", "B", "C", "D"],
+        "11/Blue": ["F", "H"]
+      },
+      "singletons": []
+    },
+    "S0_FIXED": {
+      "scenario": "S0",
+      "arm": "FIXED",
+      "k": 2,
+      "verdict": "PASS",
+      "switches": ["A", "H"],
+      "total_cost": 3,
+      "worst_cost": 2,
+      "minimum": 4,
+      "assignments": {"A": "11", "B": "11", "C": "11", "D": "11", "E": "09", "F": "09", "G": "09", "H": "09"},
+      "final_groups": {
+        "09/Blue": ["E", "F", "G", "H"],
+        "11/Red": ["A", "B", "C", "D"]
+      }
+    },
+    "S1_BF": {
+      "scenario": "S1",
+      "arm": "MOSAIC",
+      "k": 2,
+      "verdict": "PASS",
+      "examined": 8,
+      "feasible": 2,
+      "switches": ["B", "F"],
+      "total_cost": 3,
+      "worst_cost": 2,
+      "minimum": 2,
+      "assignments": {"A": "09", "B": "09", "C": "11", "D": "11", "E": "09", "F": "11", "G": "09", "H": "11"},
+      "final_groups": {
+        "09/Red": ["A", "B"],
+        "09/Blue": ["E", "G"],
+        "11/Red": ["C", "D"],
+        "11/Blue": ["F", "H"]
+      }
+    },
+    "S2_HELD": {
+      "scenario": "S2",
+      "arm": "MOSAIC",
+      "k": 2,
+      "verdict": "PASS",
+      "outcome": "INFEASIBLE",
+      "reason": "NO_POLICY",
+      "examined": 4,
+      "feasible": 0
+    },
+    "S3_AH": {
+      "scenario": "S3",
+      "arm": "MOSAIC",
+      "k": 3,
+      "verdict": "PASS",
+      "examined": 16,
+      "feasible": 1,
+      "switches": ["A", "H"],
+      "total_cost": 3,
+      "worst_cost": 2,
+      "minimum": 4,
+      "assignments": {"A": "11", "B": "11", "C": "11", "D": "11", "E": "09", "F": "09", "G": "09", "H": "09"},
+      "final_groups": {
+        "09/Blue": ["E", "F", "G", "H"],
+        "11/Red": ["A", "B", "C", "D"]
+      }
+    },
+    "S4_NONE": {
+      "scenario": "S4",
+      "arm": "MOSAIC",
+      "k": 2,
+      "verdict": "PASS",
+      "examined": 16,
+      "feasible": 16,
+      "switches": [],
+      "total_cost": 0,
+      "worst_cost": 0,
+      "minimum": 4,
+      "assignments": {"A": "09", "B": "11", "C": "11", "D": "11", "E": "09", "F": "09", "G": "09", "H": "11"},
+      "final_groups": {
+        "09": ["A", "E", "F", "G"],
+        "11": ["B", "C", "D", "H"]
+      }
+    },
+    "S5_EITHER_BF": {
+      "scenario": "S5",
+      "arm": "MOSAIC",
+      "k": 2,
+      "verdict": "PASS",
+      "examined": 16,
+      "feasible": 2,
+      "switches": ["B", "F"],
+      "total_cost": 3,
+      "worst_cost": 2,
+      "minimum": 2,
+      "assignments": {"A": "09", "B": "09", "C": "11", "D": "11", "E": "09", "F": "11", "G": "09", "H": "11"},
+      "branch_groups": {
+        "BAND": {
+          "09/Red": ["A", "B"],
+          "09/Blue": ["E", "G"],
+          "11/Red": ["C", "D"],
+          "11/Blue": ["F", "H"]
+        },
+        "CATEGORY": {
+          "09/X": ["A", "E"],
+          "09/Y": ["B", "G"],
+          "11/X": ["C", "D"],
+          "11/Y": ["F", "H"]
+        }
+      }
+    },
+    "S6_BOTH_HELD": {
+      "scenario": "S6",
+      "arm": "MOSAIC",
+      "k": 2,
+      "verdict": "PASS",
+      "outcome": "INFEASIBLE",
+      "reason": "NO_POLICY",
+      "examined": 16,
+      "feasible": 0
+    },
+    "S7_REDSET": {
+      "scenario": "S7",
+      "arm": "MOSAIC",
+      "k": 2,
+      "verdict": "PASS",
+      "examined": 4,
+      "feasible": 2,
+      "switches": ["A"],
+      "total_cost": 1,
+      "worst_cost": 1,
+      "minimum": 4,
+      "assignments": {"A": "11", "B": "11", "C": "11", "D": "11"},
+      "final_groups": {
+        "11/Red": ["A", "B", "C", "D"]
+      }
+    },
+    "S8_PRIOR_DEFICIT": {
+      "scenario": "S8",
+      "arm": "MOSAIC",
+      "k": 2,
+      "verdict": "PASS",
+      "outcome": "INFEASIBLE",
+      "reason": "PRIOR",
+      "examined": 0,
+      "feasible": 0
+    }
+  }
+}

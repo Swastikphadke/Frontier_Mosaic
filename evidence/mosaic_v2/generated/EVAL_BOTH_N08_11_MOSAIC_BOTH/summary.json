@@ -1,0 +1,1 @@
+{"arm":"MOSAIC","arm_outcome":"READY","branch":"BOTH","case_id":"EVAL_BOTH_N08_11","completed_worlds":8,"evidence_dir":"EVAL_BOTH_N08_11_MOSAIC_BOTH","minimum_group_size":2,"oracle_outcome":"READY","replay_failures":[],"replay_verdict":"PASS","scheduled_worlds":8,"session_mode":"in_process","total_cost":0,"transport":"stdio","truth_all_valid":true,"v":1,"worst_cost":0}

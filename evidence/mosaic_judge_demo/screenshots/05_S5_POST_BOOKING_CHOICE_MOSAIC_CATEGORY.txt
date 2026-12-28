@@ -1,0 +1,17 @@
+==================================================================================================
+ TOOLSHIELD MOSAIC — JUDGE CONSOLE [LIVE EXECUTION] · Campaign #05: S5_POST_BOOKING_CHOICE (MOSAIC/CATEGORY)
+==================================================================================================
+[BOUNDARY 1 · PUBLIC AUDIENCE & AGENT RESPONSES (Zero Private Identifiers)]
+  Source: captured_public_wire_responses | Book: OK | Post: OK | Private Leak Free: True
+  Public Board Events: [BOOKED(09), CHOSEN(CATEGORY), CATEGORY(X)]
+  S5 Frozen Booking Before Choice: 09=ABEG (4), 11=CDFH (4) -> Chosen: CATEGORY | Conflicting BAND Denied: True
+--------------------------------------------------------------------------------------------------
+[BOUNDARY 2 · INDEPENDENT EVALUATOR (checker.py + observer.py + Linkability Intersection)]
+  Op1 Slot (09): 4 callers [A,B,E,G] | Op2 (CATEGORY=X): 4 callers [A,C,D,E] | Linked: 2 callers [A,E] -> k-SAFE (Anon Set >= 2)
+  Planner/Checker: outcome=READY | check=PASS | examined=16/2 | switches=B->09,F->11 (total=3, worst=2)
+  Observer Replay: verdict=PASS | min_class_size=2 | classes=['AE', 'BG', 'CD', 'FH'] | failures=[]
+--------------------------------------------------------------------------------------------------
+[BOUNDARY 3 · TRUSTED PRIVATE INSPECTION (Owner / Technician Store Only — Never Sent to Agents)]
+  Actual Caller: A (Customer-A, 101 Private Service Way) | Phase: DONE
+  Private Technician Job: CONFIRMED (customer=A, slot=09, tech=TECH1) | Completed Worlds: 8/8
+==================================================================================================

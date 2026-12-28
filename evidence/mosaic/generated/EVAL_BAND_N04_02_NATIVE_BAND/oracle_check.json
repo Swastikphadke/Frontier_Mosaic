@@ -1,0 +1,1 @@
+{"examined":2,"failures":[],"feasible":0,"revision":1,"v":1,"verdict":"PASS","witness":{"branch":"BAND","members":["B"],"prefix":["ALL","BOOKED:09"],"size":1,"tried":[{"id":"A","slot":"11"},{"id":"B","slot":"09"},{"id":"C","slot":"11"},{"id":"D","slot":"11"}]}}

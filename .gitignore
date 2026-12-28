@@ -1,0 +1,23 @@
+# Python caches, virtualenvs, and local databases
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+_tmp*
+_bench_tmp*
+
+# Credentials and OS metadata
+.env
+.env.*
+*.pem
+*.key
+.DS_Store
+Thumbs.db
