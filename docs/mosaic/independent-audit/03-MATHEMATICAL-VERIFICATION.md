@@ -2,7 +2,7 @@
 
 ## 1. Independent Reconstruction of the Mathematical Model (`§02`, `§04`)
 
-We independently reconstructed all 14 mathematical properties from [02-security-and-mathematical-model.md](file:///C:/Users/Admin/Desktop/frontier_hackathon/frontier_docs/Mosaic/02-security-and-mathematical-model.md) and [04-algorithm-specifications.md](file:///C:/Users/Admin/Desktop/frontier_hackathon/frontier_docs/Mosaic/04-algorithm-specifications.md) and verified their implementation across `contracts.py`, `planner.py`, `checker.py`, and `observer.py`:
+We independently reconstructed all 14 mathematical properties from [02-security-and-mathematical-model.md](frontier_docs/Mosaic/02-security-and-mathematical-model.md) and [04-algorithm-specifications.md](frontier_docs/Mosaic/04-algorithm-specifications.md) and verified their implementation across `contracts.py`, `planner.py`, `checker.py`, and `observer.py`:
 
 | # | Mathematical Property | Formal Definition (`§02`) | Implementation & Independent Verification |
 |---|---|---|---|
@@ -25,7 +25,7 @@ We independently reconstructed all 14 mathematical properties from [02-security-
 
 ## 2. Independent Reproduction of `S0`–`S8`, `S6_POSITIVE`, and `H1`–`H6`
 
-To ensure that our verification did not rely on shared assumptions between `planner.py` (`A01`–`A09`) and `checker.py` (`A10`), we implemented a third, completely independent **Relational Quotient-Partition Oracle** (`_independent_partition_oracle` in [tests/mosaic/test_audit_hardening.py](file:///C:/Users/Admin/Desktop/frontier_hackathon/tests/mosaic/test_audit_hardening.py#L31)) that:
+To ensure that our verification did not rely on shared assumptions between `planner.py` (`A01`–`A09`) and `checker.py` (`A10`), we implemented a third, completely independent **Relational Quotient-Partition Oracle** (`_independent_partition_oracle` in [tests/mosaic/test_audit_hardening.py](tests/mosaic/test_audit_hardening.py#L31)) that:
 - Reads raw contract dicts directly without calling `contracts.parse_contract()`,
 - Enumerates Cartesian product tuples via `itertools.product`, and
 - Computes exact equivalence-class partitions $W / \sim_{f,b,t}$ at each step $t$.

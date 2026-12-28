@@ -179,9 +179,15 @@ def analyze_suite_directory(suite_dir: Path) -> dict[str, Any]:
             sum(int(x["completed_work"]) for x in c_reps),
         ]
 
+    proj_root = Path(__file__).resolve().parents[2]
+    rel_suite_path = (
+        suite_dir.resolve().relative_to(proj_root).as_posix()
+        if suite_dir.resolve().is_relative_to(proj_root)
+        else suite_dir.resolve().as_posix()
+    )
     return {
         "suite": suite_dir.name,
-        "path": str(suite_dir),
+        "path": rel_suite_path,
         "campaigns": sorted(campaigns),
         "revisions": sorted(revisions),
         "session_modes": sorted(session_modes),

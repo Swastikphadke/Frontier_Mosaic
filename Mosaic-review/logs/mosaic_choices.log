@@ -1,4 +1,0 @@
-S5 BAND ['AB', 'CD', 'EG', 'FH']
-S5 CATEGORY ['AE', 'BG', 'CD', 'FH']
-S6 BOTH ['ABCDEFGH']
-S6_POSITIVE BOTH ['ABCD', 'EG', 'FH']

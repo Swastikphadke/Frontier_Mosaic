@@ -1001,5 +1001,35 @@ def test_t89_complete_interactive_judge_walkthrough_and_saved_replay(tmp_path: P
     assert summary["saved_replay_check"]["execution_mode"] == "SAVED_REPLAY"
 
 
+def test_t90_reproducible_zip_builder_windows_path_and_quickstart_verification(tmp_path: Path):
+    """T90 (Milestone 1): Verify Windows path normalization, overwrite refusal, byte-for-byte source hashes, and extracted quickstart execution."""
+    from evaluation.mosaic import build_bundle_zip as bzip
+
+    # 1. Windows path regression check: never emit invalid \e escapes
+    sample_obj = {
+        "evidence_dir": str(bzip.PROJECT_ROOT / "evidence" / "mosaic_v3_subprocess" / "S0_MOSAIC_BAND"),
+        "nested": {"path": r"\evidence\mosaic\core"},
+    }
+    norm_obj = bzip._normalize_json_obj_paths(sample_obj, bzip.PROJECT_ROOT)
+    assert norm_obj["evidence_dir"] == "evidence/mosaic_v3_subprocess/S0_MOSAIC_BAND"
+    assert norm_obj["nested"]["path"] == "evidence/mosaic/core"
+
+    # 2. Refuses to overwrite existing ZIP
+    existing_zip = tmp_path / "existing.zip"
+    existing_zip.write_bytes(b"SENTINEL")
+    with pytest.raises(FileExistsError):
+        bzip.build_sanitized_zip(existing_zip, run_quickstart_commands=False)
+    assert existing_zip.read_bytes() == b"SENTINEL"
+
+    # 3. Build fresh ZIP and run full extracted verification (including quickstart commands outside checkout)
+    fresh_zip = tmp_path / "Mosaic_Candidate_M1.zip"
+    ver = bzip.build_sanitized_zip(fresh_zip, run_quickstart_commands=True)
+    assert ver["checked"][".py"] >= 44
+    assert ver["checked"][".json"] >= 600
+    assert ver["checked"][".jsonl"] >= 600
+    assert all(rc == 0 for rc in ver["quickstart_exit_codes"].values())
+
+
+
 
 

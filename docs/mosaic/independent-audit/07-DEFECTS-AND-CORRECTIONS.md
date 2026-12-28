@@ -1,6 +1,6 @@
 # 07 · Defects Discovered & Autonomous Corrections Applied
 
-During Phases 1–6 of the independent audit, we identified and empirically reproduced **11 substantive defects** (`D01`–`D11`: **5 P0**, **4 P1**, **2 P2**). All 11 defects were corrected autonomously in Phase 7 and verified with independent regression tests (`T71`–`T81` in [tests/mosaic/test_audit_hardening.py](file:///C:/Users/Admin/Desktop/frontier_hackathon/tests/mosaic/test_audit_hardening.py)).
+During Phases 1–6 of the independent audit, we identified and empirically reproduced **11 substantive defects** (`D01`–`D11`: **5 P0**, **4 P1**, **2 P2**). All 11 defects were corrected autonomously in Phase 7 and verified with independent regression tests (`T71`–`T81` in [tests/mosaic/test_audit_hardening.py](tests/mosaic/test_audit_hardening.py)).
 
 ---
 

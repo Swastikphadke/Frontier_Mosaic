@@ -255,6 +255,14 @@ def execute_world_in_isolated_store(
     return records, settled_truth
 
 
+def _portable_path_str(p: Path) -> str:
+    resolved = p.resolve()
+    proj_root = Path(__file__).resolve().parents[2]
+    if resolved.is_relative_to(proj_root):
+        return resolved.relative_to(proj_root).as_posix()
+    return resolved.as_posix()
+
+
 def run_case_arm(
     *,
     case_id: str,
@@ -367,7 +375,7 @@ def run_case_arm(
         "truth_all_valid": all(tv["verdict"] == "PASS" for tv in truth_verdicts.values()),
         "total_cost": arm_plan["decision"].get("plan", {}).get("total", 0),
         "worst_cost": arm_plan["decision"].get("plan", {}).get("worst", 0),
-        "evidence_dir": str(case_out),
+        "evidence_dir": _portable_path_str(case_out),
     }
     (case_out / "summary.json").write_text(dumps_canonical(summary) + "\n", encoding="utf-8")
     return summary

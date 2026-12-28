@@ -2,7 +2,7 @@
 
 ## 1. Architecture of `toolshield/mosaic/stdio.py`
 
-In the local Windows environment (`Python 3.12.10`), the `mcp` package (`mcp==1.30.0` listed in `pyproject.toml`) is not pre-installed in global site-packages, and installing or using a third-party MCP SDK introduces Risk `U02` from [05-data-and-interface-contracts.md](file:///C:/Users/Admin/Desktop/frontier_hackathon/frontier_docs/Mosaic/05-data-and-interface-contracts.md):
+In the local Windows environment (`Python 3.12.10`), the `mcp` package (`mcp==1.30.0` listed in `pyproject.toml`) is not pre-installed in global site-packages, and installing or using a third-party MCP SDK introduces Risk `U02` from [05-data-and-interface-contracts.md](frontier_docs/Mosaic/05-data-and-interface-contracts.md):
 > *"Configure low-level SDK handlers to avoid reflecting validation details. If the SDK emits an unavoidable protocol error before a handler, capture the exact visible code and message and prove it depends only on the public request. Disallow uncontrolled messages on normal paths."*
 
 To guarantee 100% deterministic wire bytes across worlds with zero external package dependencies, `toolshield/mosaic/stdio.py` implements the MCP JSON-RPC 2.0 newline-delimited stdio protocol directly over `sys.stdin.buffer` and `sys.stdout`.
@@ -31,7 +31,7 @@ When we probed `stdio.py` with standard MCP client message shapes (`security_and
 
 ## 3. Corrections Applied and Verified (`T77`)
 
-We corrected all 4 interoperability defects in [toolshield/mosaic/stdio.py](file:///C:/Users/Admin/Desktop/frontier_hackathon/toolshield/mosaic/stdio.py):
+We corrected all 4 interoperability defects in [toolshield/mosaic/stdio.py](toolshield/mosaic/stdio.py):
 - **Request ID Preservation**: Preserves any integer `id >= 0` or non-empty string `id` (`1 <= len(id) <= 64`) in the JSON-RPC 2.0 response envelope, falling back to `1` only on malformed IDs (`null`, negative integers, booleans, or objects).
 - **Protocol Version Negotiation & `initialize` Tolerance**: Accepts standard JSON objects in `initialize` (including optional `null` capability subfields while still rejecting floats, `NaN`, duplicate keys, and `> 4 KiB` frames) and echoes any supported MCP version in `("2024-11-05", "2025-03-26", "2025-11-25")`.
 - **`ping` & `tools/list` Cursor Support**: Supports `ping` (`result: {}`), `notifications/initialized` (no response line), and `tools/list` with omitted `params`, `{}`, or `{"cursor": null}`.
@@ -41,7 +41,7 @@ We corrected all 4 interoperability defects in [toolshield/mosaic/stdio.py](file
 
 ## 4. Independent Verification Evidence (`T43`–`T48`, `T77`)
 
-In `test_t77_mcp_stdio_standard_jsonrpc_interoperability` ([tests/mosaic/test_audit_hardening.py](file:///C:/Users/Admin/Desktop/frontier_hackathon/tests/mosaic/test_audit_hardening.py#L367)), we launched two genuinely separate OS subprocesses (`python -B -m toolshield.mosaic _stdio_server`) for `BOOKER` and `BILLER` and communicated with them using raw standard MCP JSON-RPC 2.0 frames (without `StdioRoleClient`):
+In `test_t77_mcp_stdio_standard_jsonrpc_interoperability` ([tests/mosaic/test_audit_hardening.py](tests/mosaic/test_audit_hardening.py#L367)), we launched two genuinely separate OS subprocesses (`python -B -m toolshield.mosaic _stdio_server`) for `BOOKER` and `BILLER` and communicated with them using raw standard MCP JSON-RPC 2.0 frames (without `StdioRoleClient`):
 
 1. **Session 1 (`BOOKER` subprocess)**:
    - Sent `initialize` (`id=0`, `protocolVersion="2024-11-05"`, `capabilities={"experimental":null}`) -> Received `id=0`, `protocolVersion="2024-11-05"`.

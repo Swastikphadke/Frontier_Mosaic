@@ -14,6 +14,12 @@ dist/
 _tmp*
 _bench_tmp*
 
+# Local review kits and local candidate ZIP archives (kept local, not pushed to GitHub)
+Mosaic-review/
+Mosaic-reconciliation/
+Mosaic-bundle-review/
+*.zip
+
 # Credentials and OS metadata
 .env
 .env.*

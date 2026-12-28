@@ -37,6 +37,14 @@ from toolshield.mosaic.contracts import (
 CASES_PATH = Path(__file__).resolve().parents[2] / "evaluation" / "mosaic" / "fixtures" / "cases.json"
 
 
+def _portable_path_str(p: Path) -> str:
+    resolved = p.resolve()
+    proj_root = Path(__file__).resolve().parents[2]
+    if resolved.is_relative_to(proj_root):
+        return resolved.relative_to(proj_root).as_posix()
+    return resolved.as_posix()
+
+
 def _load_cases() -> dict[str, dict[str, Any]]:
     return json.loads(CASES_PATH.read_text(encoding="utf-8"))["cases"]
 
@@ -587,7 +595,7 @@ def run_demo_case(
             "failures": replay["failures"],
             "observed_classes": observed_classes,
             "final_groups": final_groups,
-            "evidence_dir": str(case_dir),
+            "evidence_dir": _portable_path_str(case_dir),
         },
         "owner_private_view": owner_private_view,
     }

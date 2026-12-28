@@ -10,7 +10,7 @@
 
 ## Completed Work Summary
 
-1. **Phase 1–4 Independent Reconstruction & Decision Gate ([VALIDATION_REPORT.md](file:///C:/Users/Admin/Desktop/frontier_hackathon/VALIDATION_REPORT.md))**:
+1. **Phase 1–4 Independent Reconstruction & Decision Gate ([VALIDATION_REPORT.md](VALIDATION_REPORT.md))**:
    - Audited all 38 files in `frontier_docs/` and `frontier_docs/Mosaic/` plus the `GitRekt` (`ToolShield 0.4.0`) repository.
    - Reached **Verdict B (Proceed with Refined Mosaic)**, incorporating Tier B (`MB01`–`MB05`) and deterministic JSON-RPC 2.0 MCP stdio framing.
 2. **Phase 5–7 Full Implementation (`W01`–`W36`)**:

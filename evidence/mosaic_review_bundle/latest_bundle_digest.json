@@ -1,0 +1,19 @@
+{
+  "checked": {
+    ".json": 623,
+    ".jsonl": 664,
+    ".py": 47
+  },
+  "listed_source_files": 49,
+  "members": 1395,
+  "quickstart_exit_codes": {
+    "cli_help": 0,
+    "compare_v2_generated": 0,
+    "compare_v3_subprocess": 0,
+    "demo_replay_saved": 0
+  },
+  "source_revision": "6bd5d9fe176ab6385bdae5f52fa0611bd1564583",
+  "zip_path": "Mosaic_Candidate_M1.zip",
+  "zip_sha256": "087ab25021d78a235efd9764c2ec246da6a5f628bcb6de5be7d6e725294d5671",
+  "zip_size_bytes": 1721821
+}

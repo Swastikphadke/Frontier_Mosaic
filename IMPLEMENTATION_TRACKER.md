@@ -2,7 +2,7 @@
 
 ## Implementation Tracker (`W01`–`W36`)
 
-*(Previous agent claim preserved: reported all 36 tasks `W01`–`W36` as `DONE`. Following the independent audit in [docs/mosaic/independent-audit/01-IMPLEMENTATION-AUDIT.md](file:///C:/Users/Admin/Desktop/frontier_hackathon/docs/mosaic/independent-audit/01-IMPLEMENTATION-AUDIT.md) and the targeted external-review engineering pass across Milestones 1–4, **34 / 36 tasks (`W01`–`W34`) are `VERIFIED COMPLETE`** after fixing `D01`–`D17`, and **2 / 36 tasks (`W35`, `W36`) remain open (`PARTIALLY IMPLEMENTED`)**.)*
+*(Previous agent claim preserved: reported all 36 tasks `W01`–`W36` as `DONE`. Following the independent audit in [docs/mosaic/independent-audit/01-IMPLEMENTATION-AUDIT.md](docs/mosaic/independent-audit/01-IMPLEMENTATION-AUDIT.md) and the targeted external-review engineering pass across Milestones 1–4, **34 / 36 tasks (`W01`–`W34`) are `VERIFIED COMPLETE`** after fixing `D01`–`D17`, and **2 / 36 tasks (`W35`, `W36`) remain open (`PARTIALLY IMPLEMENTED`)**.)*
 
 - **Milestone I (`W01`–`W03`)**: Standalone raw prefix observer (`evaluation/mosaic/observer.py`), capture manifest (`manifest.py`), hand-labelled fixture (`fixtures/expected.json`), and settled SQLite truth reader (`truth.py`) — **`VERIFIED COMPLETE` (`T01`–`T08`, `T78`, `T80`, `T82`)**
 - **Milestone II (`W04`–`W07`)**: Canonical wire `v:1` contracts (`toolshield/mosaic/contracts.py`), independent reverse-order bitmask veto (`checker.py`), and counterfactual prefix-trie planner (`planner.py`) — **`VERIFIED COMPLETE` (`T09`–`T20`, `T72`–`T74`)**

@@ -581,7 +581,7 @@ def render_static_html_console(campaigns: list[dict[str, Any]], out_html: Path) 
 <body>
   <h1>
     <span>ToolShield Mosaic — Trusted Local Operator &amp; Judge Display</span>
-    <span id="modeBadge" class="badge badge-live">[LIVE EXECUTION]</span>
+    <span id="modeBadge" class="badge badge-replay">[SAVED REPLAY]</span>
   </h1>
   <div class="toolbar" id="btnBar"></div>
   <div class="grid">
@@ -636,14 +636,14 @@ const bar = document.getElementById('btnBar');
 CAMPAIGNS.forEach((c, i) => {{
   const btn = document.createElement('button');
   btn.textContent = `${{i+1}}. ${{c.label}} (${{c.arm}})`;
-  btn.onclick = () => render(i, false);
+  btn.onclick = () => render(i, true);
   bar.appendChild(btn);
 }});
 const replayBtn = document.createElement('button');
 replayBtn.textContent = 'Inspect Saved Replay #2 (S0 MOSAIC)';
 replayBtn.onclick = () => render(1, true);
 bar.appendChild(replayBtn);
-render(0, false);
+render(0, true);
 </script>
 </body>
 </html>
@@ -758,9 +758,15 @@ def run_complete_judge_walkthrough(
     # Verify loading a saved campaign labels it SAVED_REPLAY and preserves all 6 campaign directories
     saved_c2 = load_saved_campaign(root / "campaigns" / c2["campaign_slug"])
 
+    proj_root = Path(__file__).resolve().parents[2]
+    rel_session_root = (
+        root.relative_to(proj_root).as_posix()
+        if root.is_relative_to(proj_root)
+        else root.as_posix()
+    )
     summary = {
         "v": 1,
-        "session_root": str(root),
+        "session_root": rel_session_root,
         "campaign_count": len(campaigns),
         "preserved_campaign_dirs": sorted(d.name for d in (root / "campaigns").iterdir() if d.is_dir()),
         "html_console": str(html_path.relative_to(root).as_posix()),
@@ -813,21 +819,33 @@ def serve_judge_http_console(session_root: Path, port: int = 8765) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="ToolShield Mosaic Interactive Judge Demonstration")
-    parser.add_argument("--out-dir", required=True, help="Fresh output directory for preserved judge campaigns")
+    parser.add_argument("--out-dir", required=True, help="Output directory for judge campaigns (fresh unless --replay)")
     parser.add_argument("--walkthrough", action="store_true", help="Run the complete 6-step judge walkthrough")
+    parser.add_argument("--replay", action="store_true", help="Read-only replay of an existing saved walkthrough directory")
     parser.add_argument("--choice", choices=["BAND", "CATEGORY"], default="CATEGORY", help="Judge branch choice for S5")
     parser.add_argument("--subprocess", action="store_true", help="Use subprocess MCP stdio sessions")
-    parser.add_argument("--serve", action="store_true", help="Serve local HTTP judge console after walkthrough")
+    parser.add_argument("--serve", action="store_true", help="Serve local HTTP judge console")
     parser.add_argument("--port", type=int, default=8765, help="Port for local HTTP judge console")
     ns = parser.parse_args(argv if argv is not None else sys.argv[1:])
 
     out_path = Path(ns.out_dir).resolve()
-    summary = run_complete_judge_walkthrough(
-        out_path, s5_choice=ns.choice, use_subprocess=ns.subprocess
-    )
-    for c in summary["campaigns"]:
-        print(format_one_screen_judge_view(c))
-        print()
+    if ns.replay:
+        summary_file = out_path / "walkthrough_summary.json"
+        if not summary_file.is_file():
+            raise FileNotFoundError(f"Saved walkthrough summary not found for --replay: {summary_file}")
+        summary = loads_canonical(summary_file.read_bytes())
+        for c in summary["campaigns"]:
+            c_replay = dict(c)
+            c_replay["execution_mode"] = "SAVED_REPLAY"
+            print(format_one_screen_judge_view(c_replay))
+            print()
+    else:
+        summary = run_complete_judge_walkthrough(
+            out_path, s5_choice=ns.choice, use_subprocess=ns.subprocess
+        )
+        for c in summary["campaigns"]:
+            print(format_one_screen_judge_view(c))
+            print()
 
     if ns.serve:
         serve_judge_http_console(out_path, port=ns.port)

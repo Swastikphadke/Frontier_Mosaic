@@ -1,6 +1,6 @@
 # 08 · Remaining Risks, Architectural Boundaries & Unsupported Threats
 
-After correcting all 11 implementation and verification defects (`D01`–`D11`), zero known code defects remain within Mosaic's v1 specification scope. However, as an honest security audit, we document every architectural boundary, operational dependency, and unsupported threat (`U01`–`U12` from [15-decision-and-risk-register.md](file:///C:/Users/Admin/Desktop/frontier_hackathon/frontier_docs/Mosaic/15-decision-and-risk-register.md)).
+After correcting all 11 implementation and verification defects (`D01`–`D11`), zero known code defects remain within Mosaic's v1 specification scope. However, as an honest security audit, we document every architectural boundary, operational dependency, and unsupported threat (`U01`–`U12` from [15-decision-and-risk-register.md](frontier_docs/Mosaic/15-decision-and-risk-register.md)).
 
 ---
 

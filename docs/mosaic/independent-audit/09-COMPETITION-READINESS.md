@@ -69,4 +69,4 @@ We evaluate ToolShield Mosaic from the perspective of a skeptical, technically k
 - **Q11. Which features should be removed or simplified?**
   - Nothing in the implemented `W01`–`W34` slice is dead weight; every module is small, clean (150–500 lines of pure Python), and directly tested. Avoid adding `MC01`–`MC07` (coalition projections, CP-SAT, cross-ticket linkage) before the competition deadline.
 - **Q12. What should the next implementation phase prioritize?**
-  - See [10-NEXT-DEVELOPMENT-PHASE.md](file:///C:/Users/Admin/Desktop/frontier_hackathon/docs/mosaic/independent-audit/10-NEXT-DEVELOPMENT-PHASE.md) for the prioritized action plan.
+  - See [10-NEXT-DEVELOPMENT-PHASE.md](docs/mosaic/independent-audit/10-NEXT-DEVELOPMENT-PHASE.md) for the prioritized action plan.

@@ -25,18 +25,18 @@ python -m evaluation.mosaic.benchmark --rounds 5 --out evidence/mosaic/timing
 
 | Suite | Transport | Persisted Evidence Path | Checked Runs | Total Individual World Executions | Comparator Verdict | Failures |
 |---|---|---|---:|---:|---|---:|
-| **`pilot` (Gate F)** | `cli` (`--subprocess`) | [comparison.json](file:///C:/Users/Admin/Desktop/frontier_hackathon/evidence/mosaic/pilot/comparison.json) | 15 (`S0`–`S2` × 5 arms) | 120 | **`PASS`** | 0 |
-| **`core` (Gate A)** | `stdio` | [comparison.json](file:///C:/Users/Admin/Desktop/frontier_hackathon/evidence/mosaic/core/comparison.json) | 49 (`S0`–`S4, S7, S8` × 7 arms) | 301 | **`PASS`** | 0 |
-| **`choice` (Tier B)** | `stdio` | [comparison.json](file:///C:/Users/Admin/Desktop/frontier_hackathon/evidence/mosaic/choice/comparison.json) | 14 (`S5 BAND/CATEGORY, S6, S6_POS`) | 112 | **`PASS`** | 0 |
-| **`heldout` (`H1`–`H6`)** | `stdio` | [comparison.json](file:///C:/Users/Admin/Desktop/frontier_hackathon/evidence/mosaic/heldout/comparison.json) | 24 (`H1`–`H5` × 4 arms + `H6` × 2 branches × 2 arms) | 196 | **`PASS`** | 0 |
-| **`generated`** | `stdio` | [comparison.json](file:///C:/Users/Admin/Desktop/frontier_hackathon/evidence/mosaic/generated/comparison.json) | 20 (10 cases × 2 arms) + 101-case oracle manifest | 80 (+ 101 oracle checks) | **`PASS`** | 0 |
-| **`timing`** | `cli` + `stdio` | [timing.json](file:///C:/Users/Admin/Desktop/frontier_hackathon/evidence/mosaic/timing/timing.json) | 2 workloads × 2 arms × 5 rounds | 20 timed rounds (+ warmup) | **`PASS`** | 0 |
+| **`pilot` (Gate F)** | `cli` (`--subprocess`) | [comparison.json](evidence/mosaic/pilot/comparison.json) | 15 (`S0`–`S2` × 5 arms) | 120 | **`PASS`** | 0 |
+| **`core` (Gate A)** | `stdio` | [comparison.json](evidence/mosaic/core/comparison.json) | 49 (`S0`–`S4, S7, S8` × 7 arms) | 301 | **`PASS`** | 0 |
+| **`choice` (Tier B)** | `stdio` | [comparison.json](evidence/mosaic/choice/comparison.json) | 14 (`S5 BAND/CATEGORY, S6, S6_POS`) | 112 | **`PASS`** | 0 |
+| **`heldout` (`H1`–`H6`)** | `stdio` | [comparison.json](evidence/mosaic/heldout/comparison.json) | 24 (`H1`–`H5` × 4 arms + `H6` × 2 branches × 2 arms) | 196 | **`PASS`** | 0 |
+| **`generated`** | `stdio` | [comparison.json](evidence/mosaic/generated/comparison.json) | 20 (10 cases × 2 arms) + 101-case oracle manifest | 80 (+ 101 oracle checks) | **`PASS`** | 0 |
+| **`timing`** | `cli` + `stdio` | [timing.json](evidence/mosaic/timing/timing.json) | 2 workloads × 2 arms × 5 rounds | 20 timed rounds (+ warmup) | **`PASS`** | 0 |
 
 ---
 
 ## 2. Complete 49-Run Core Suite Results (`S0`–`S4`, `S7`, `S8` × 7 Arms)
 
-Measured directly from [evidence/mosaic/core/comparison.json](file:///C:/Users/Admin/Desktop/frontier_hackathon/evidence/mosaic/core/comparison.json):
+Measured directly from [evidence/mosaic/core/comparison.json](evidence/mosaic/core/comparison.json):
 
 | Scenario | Oracle Status | Arm | Scheduled Worlds | Observed / Complete Traces | Completed Useful Work (Appt + Job + Bill) | Min Observed Equivalence Class | Preference Cost ($\text{sum}/\text{worst}$) | Observer Replay Verdict | Behavioral Explanation |
 |---|---|---|---:|---:|---:|---:|---:|---|---|
@@ -66,7 +66,7 @@ Measured directly from [evidence/mosaic/core/comparison.json](file:///C:/Users/A
 
 ## 3. Tier B Choice (`S5`, `S6`, `S6_POSITIVE`) & Held-Out (`H1`–`H6`) Results
 
-Measured from [evidence/mosaic/choice/comparison.json](file:///C:/Users/Admin/Desktop/frontier_hackathon/evidence/mosaic/choice/comparison.json) and [evidence/mosaic/heldout/comparison.json](file:///C:/Users/Admin/Desktop/frontier_hackathon/evidence/mosaic/heldout/comparison.json):
+Measured from [evidence/mosaic/choice/comparison.json](evidence/mosaic/choice/comparison.json) and [evidence/mosaic/heldout/comparison.json](evidence/mosaic/heldout/comparison.json):
 
 | Case & Branch | Mode / $k$ / $n$ | `ORD` (Completed / Min / Verdict) | `FIXED` (Completed / Min / Verdict) | `NATIVE` (Completed / Min / Cost / Verdict) | `MOSAIC` (Completed / Min / Cost / Verdict) |
 |---|---|---|---|---|---|

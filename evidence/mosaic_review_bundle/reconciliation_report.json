@@ -81,7 +81,7 @@
         "safe_completed_work": 24,
         "scheduled_worlds": 32
       },
-      "path": "C:\\Users\\Admin\\Desktop\\frontier_hackathon\\evidence\\mosaic\\choice",
+      "path": "evidence/mosaic/choice",
       "per_arm": {
         "FIXED": {
           "booked_withheld_worlds": 0,
@@ -165,7 +165,7 @@
         "safe_completed_work": 36,
         "scheduled_worlds": 45
       },
-      "path": "C:\\Users\\Admin\\Desktop\\frontier_hackathon\\evidence\\mosaic\\core",
+      "path": "evidence/mosaic/core",
       "per_arm": {
         "ELIG": {
           "booked_withheld_worlds": 0,
@@ -273,7 +273,7 @@
         "safe_completed_work": 20,
         "scheduled_worlds": 40
       },
-      "path": "C:\\Users\\Admin\\Desktop\\frontier_hackathon\\evidence\\mosaic\\generated",
+      "path": "evidence/mosaic/generated",
       "per_arm": {
         "MOSAIC": {
           "booked_withheld_worlds": 0,
@@ -341,7 +341,7 @@
         "safe_completed_work": 49,
         "scheduled_worlds": 57
       },
-      "path": "C:\\Users\\Admin\\Desktop\\frontier_hackathon\\evidence\\mosaic\\heldout",
+      "path": "evidence/mosaic/heldout",
       "per_arm": {
         "FIXED": {
           "booked_withheld_worlds": 0,
@@ -425,7 +425,7 @@
         "safe_completed_work": 16,
         "scheduled_worlds": 24
       },
-      "path": "C:\\Users\\Admin\\Desktop\\frontier_hackathon\\evidence\\mosaic\\pilot",
+      "path": "evidence/mosaic/pilot",
       "per_arm": {
         "FIXED": {
           "booked_withheld_worlds": 0,
@@ -519,7 +519,7 @@
         "safe_completed_work": 60,
         "scheduled_worlds": 112
       },
-      "path": "C:\\Users\\Admin\\Desktop\\frontier_hackathon\\evidence\\mosaic_v2\\generated",
+      "path": "evidence/mosaic_v2/generated",
       "per_arm": {
         "MOSAIC": {
           "booked_withheld_worlds": 0,
