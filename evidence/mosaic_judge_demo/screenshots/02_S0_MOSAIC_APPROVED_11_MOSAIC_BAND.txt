@@ -1,16 +1,20 @@
 ==================================================================================================
- TOOLSHIELD MOSAIC — JUDGE CONSOLE [LIVE EXECUTION] · Campaign #02: S0_MOSAIC_APPROVED_11 (MOSAIC/BAND)
+ TOOLSHIELD MOSAIC — JUDGE CONSOLE [LIVE EXECUTION] · #02 S0 (MOSAIC/BAND)
+ CAMPAIGN: S0_MOSAIC_APPROVED_11
 ==================================================================================================
+ STORY SUMMARY: LINKED INTERSECTION: 4 Callers [A,B,C,D] at (11, BAND=Red) -> k-SAFE
+--------------------------------------------------------------------------------------------------
 [BOUNDARY 1 · PUBLIC AUDIENCE & AGENT RESPONSES (Zero Private Identifiers)]
-  Source: captured_public_wire_responses | Book: OK | Post: OK | Private Leak Free: True
-  Public Board Events: [BOOKED(11), BAND(Red)]
+  Source: captured_public_wire_responses | Book: OK | Post: OK | Releases: 2
+  Public Board Events: [BOOKED(11), BAND(Red)] | Leak Free: True
 --------------------------------------------------------------------------------------------------
 [BOUNDARY 2 · INDEPENDENT EVALUATOR (checker.py + observer.py + Linkability Intersection)]
-  Op1 Slot (11): 6 callers [A,B,C,D,F,H] | Op2 (BAND=Red): 4 callers [A,B,C,D] | Linked: 4 callers [A,B,C,D] -> k-SAFE (Anon Set >= 2)
-  Planner/Checker: outcome=READY | check=PASS | examined=16/4 | switches=A->11,F->11 (total=2, worst=1)
-  Observer Replay: verdict=PASS | min_class_size=2 | classes=['ABCD', 'EG', 'FH'] | failures=[]
+  Op1 (11): 6 [A,B,C,D,F,H] | Op2 (BAND=Red): 4 [A,B,C,D] | Linked: 4 [A,B,C,D] -> k-SAFE
+  Focus (A) Group Size: 4 [A,B,C,D] | Global Min Class Size: 2 | Classes: ['ABCD', 'EG', 'FH']
+  Planner/Checker: outcome=READY | check=PASS | examined=16/4 | switches=A->11,F->11 (cost=2/1)
+  Observer Replay: verdict=PASS | failures=[]
 --------------------------------------------------------------------------------------------------
-[BOUNDARY 3 · TRUSTED PRIVATE INSPECTION (Owner / Technician Store Only — Never Sent to Agents)]
-  Actual Caller: A (Customer-A, 101 Private Service Way) | Phase: DONE
-  Private Technician Job: CONFIRMED (customer=A, slot=11, tech=TECH1) | Completed Worlds: 8/8
+[BOUNDARY 3 · TRUSTED OPERATOR PRIVATE INSPECTION (Store Verification — Separated from Audience)]
+  Protected Caller: A | Settled Phase: DONE | Completed Worlds: 8/8 | Truth Valid: True
+  Private Technician Work Order: CONFIRMED (1/1 job: customer=A, slot=11, tech=TECH1)
 ==================================================================================================

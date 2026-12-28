@@ -3,8 +3,8 @@
 **Last Updated:** 2026-12-28  
 **Current Phase:** Targeted Engineering Pass (Milestones 1–4 from `Mosaic-review/`) Complete  
 **Selected Product:** **ToolShield Mosaic** (`Verdict B — Proceed with Refined Mosaic`)  
-**Verification Status:** **91 / 92 tests passing + 1 explicitly skipped (`T01`–`T70` + `T71`–`T89` independent audit, external-review & interactive judge walkthrough tests + 3 structural isolation guards; `T88` explicitly `SKIPPED` when optional `mcp` PyPI SDK is not installed) in `tests/mosaic/`**  
-**Backlog Status:** **34 / 36 `VERIFIED COMPLETE` (`W01`–`W34`), plus Interactive Judge Demonstration (`demo/mosaic/interactive.py`) verified (`T89`); 2 / 36 `PARTIALLY IMPLEMENTED / OPEN` (`W35` video unrecorded, `W36` external submission pending)**
+**Verification Status:** **95 / 96 tests passing + 1 explicitly skipped (`T01`–`T70` + `T71`–`T93` independent audit, external-review & live loopback judge walkthrough tests + 3 structural isolation guards; `T88` explicitly `SKIPPED` when optional `mcp` PyPI SDK is not installed) in `tests/mosaic/`**  
+**Backlog Status:** **34 / 36 `VERIFIED COMPLETE` (`W01`–`W34`), plus Live Loopback Judge Demonstration (`demo/mosaic/interactive.py`) verified (`T89, T93`); 2 / 36 `PARTIALLY IMPLEMENTED / OPEN` (`W35` video unrecorded, `W36` external submission pending)**
 
 ---
 

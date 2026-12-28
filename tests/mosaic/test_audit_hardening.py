@@ -968,11 +968,15 @@ def test_t89_complete_interactive_judge_walkthrough_and_saved_replay(tmp_path: P
     assert c2["boundary_3_private_inspection"]["confirmed_private_jobs"][0]["slot"] == "11"
 
     # 3. Remove A's 11 option (-> S1): changed pairing BF (AB / CD / EG / FH), private job at 09
+    assert c3["case_id"] == "S1"
     assert c3["boundary_2_independent_evaluator"]["switched_callers"] == {"B": "09", "F": "11"}
     assert c3["boundary_2_independent_evaluator"]["observed_classes"] == ["AB", "CD", "EG", "FH"]
     assert c3["boundary_3_private_inspection"]["confirmed_private_jobs"][0]["slot"] == "09"
 
     # 4. Remove B's 09 option (-> S2): uniform HOLD, empty board, 0 jobs
+    assert c4["case_id"] == "S2"
+    assert c4["exposure_link_analysis"]["outcome_kind"] == "UNIFORM_HOLD"
+    assert c4["exposure_link_analysis"]["public_releases"] == 0
     assert c4["boundary_2_independent_evaluator"]["planner_outcome"] == "INFEASIBLE"
     assert c4["boundary_1_public_audience"]["book_status"] == "HELD"
     assert c4["boundary_1_public_audience"]["board_events"] == []
@@ -980,6 +984,7 @@ def test_t89_complete_interactive_judge_walkthrough_and_saved_replay(tmp_path: P
     assert len(c4["boundary_3_private_inspection"]["minimal_repairs"]) == 2
 
     # 5. S5 stop after booking, choose CATEGORY, reject conflicting BAND
+    assert c5["case_id"] == "S5"
     assert c5["frozen_booking_before_choice"]["slot_groups"] == {
         "09": ["A", "B", "E", "G"],
         "11": ["C", "D", "F", "H"],
@@ -989,15 +994,22 @@ def test_t89_complete_interactive_judge_walkthrough_and_saved_replay(tmp_path: P
     assert c5["boundary_2_independent_evaluator"]["observed_classes"] == ["AE", "BG", "CD", "FH"]
 
     # 6. S6 contrast: uniform HOLD, empty board
+    assert c6["case_id"] == "S6"
+    assert c6["exposure_link_analysis"]["outcome_kind"] == "UNIFORM_HOLD"
     assert c6["boundary_2_independent_evaluator"]["planner_outcome"] == "INFEASIBLE"
     assert c6["boundary_1_public_audience"]["book_status"] == "HELD"
     assert c6["boundary_1_public_audience"]["board_events"] == []
 
-    # Verify PNG screenshots and saved replay badge
+    # Verify 1366x768 PNG screenshots and saved replay badge
+    import struct
+
     for rel_png in summary["screenshots"]:
         png_file = walk_dir / rel_png
         assert png_file.is_file()
-        assert png_file.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+        raw_png = png_file.read_bytes()
+        assert raw_png.startswith(b"\x89PNG\r\n\x1a\n")
+        w, h = struct.unpack(">II", raw_png[16:24])
+        assert (w, h) == (1366, 768)
     assert summary["saved_replay_check"]["execution_mode"] == "SAVED_REPLAY"
 
 
@@ -1142,6 +1154,128 @@ def test_t92_dynamic_writer_failure_totals_round_wall_time_and_session_counts():
             total_v3_sessions += 1
     # 5 ordinary runs x 8 worlds x 6 sessions (240) + 2 S5 runs x 8 worlds x 7 sessions (112) = 352
     assert total_v3_sessions == 352
+
+
+def test_t93_live_loopback_judge_http_console_state_transitions_and_1366x768_screenshots(tmp_path: Path):
+    """T93 (Milestone 3): Verify live loopback HTTP actions, genuine option removal (S1/S2), two-phase S5 freeze/choice/conflict, error surfacing, and saved replays."""
+    import threading
+    from urllib.error import HTTPError
+    from urllib.request import Request, urlopen
+    from demo.mosaic import interactive as jdemo
+
+    live_dir = tmp_path / "live_http_session"
+    server = jdemo.create_judge_http_server(live_dir, port=0, use_subprocess=False)
+    port = server.server_address[1]
+    base_url = f"http://127.0.0.1:{port}"
+    srv_thread = threading.Thread(target=server.serve_forever, daemon=True)
+    srv_thread.start()
+
+    def _post_action(payload: dict[str, Any]) -> tuple[int, dict[str, Any]]:
+        req = Request(
+            f"{base_url}/api/action",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urlopen(req, timeout=30) as resp:
+                return resp.status, json.loads(resp.read().decode("utf-8"))
+        except HTTPError as exc:
+            return exc.code, json.loads(exc.read().decode("utf-8"))
+
+    try:
+        # 0. Initial GET / HTML contains zero private directory identifiers
+        with urlopen(f"{base_url}/", timeout=10) as r0:
+            html_text = r0.read().decode("utf-8")
+        for forbidden_secret in ("Customer-A", "555-0101", "101 Private Service Way", "Alice", "private_directory_record"):
+            assert forbidden_secret not in html_text
+
+        # 1. Live S0 Ordinary
+        st1, d1 = _post_action({"action": "run_s0_ord"})
+        assert st1 == 200 and d1["ok"] is True
+        r1 = d1["record"]
+        assert r1["execution_mode"] == "LIVE_EXECUTION"
+        assert r1["case_id"] == "S0"
+        assert r1["exposure_link_analysis"]["op1_count"] == 4
+        assert r1["exposure_link_analysis"]["op2_count"] == 4
+        assert r1["exposure_link_analysis"]["linked_count"] == 1
+        assert r1["exposure_link_analysis"]["linked_singleton_leak"] is True
+
+        # 2. Live S0 Mosaic (distinguishes focus group size 4 from global minimum 2)
+        st2, d2 = _post_action({"action": "run_s0_mosaic"})
+        assert st2 == 200 and d2["ok"] is True
+        r2 = d2["record"]
+        assert r2["execution_mode"] == "LIVE_EXECUTION"
+        assert r2["boundary_2_independent_evaluator"]["approved_slot_for_focus"] == "11"
+        assert r2["boundary_2_independent_evaluator"]["focus_caller_group_size"] == 4
+        assert r2["boundary_2_independent_evaluator"]["minimum_equivalence_class_size"] == 2
+        assert r2["boundary_3_private_inspection"]["private_jobs_count"] == 1
+
+        # 3. Genuine live input: remove A's 11 option -> recomputes S1 (exact scenario ID "S1")
+        st3, d3 = _post_action({"action": "remove_option", "customer_id": "A", "slot": "11"})
+        assert st3 == 200 and d3["ok"] is True
+        r3 = d3["record"]
+        assert r3["case_id"] == "S1"
+        assert (live_dir / "campaigns" / r3["campaign_slug"] / "S1_MOSAIC_BAND").is_dir()
+        assert r3["boundary_2_independent_evaluator"]["switched_callers"] == {"B": "09", "F": "11"}
+        assert r3["boundary_2_independent_evaluator"]["observed_classes"] == ["AB", "CD", "EG", "FH"]
+
+        # 4. Invalid live action: attempt to remove A's last remaining option 09 -> surfaces 400 error without fallback
+        st_err, d_err = _post_action({"action": "remove_option", "customer_id": "A", "slot": "09"})
+        assert st_err == 400 and d_err["ok"] is False
+        assert "Cannot remove last remaining option" in d_err["error"]
+
+        # 5. Genuine live input: remove B's 09 option -> recomputes S2 (exact scenario ID "S2", uniform HOLD)
+        st4, d4 = _post_action({"action": "remove_option", "customer_id": "B", "slot": "09"})
+        assert st4 == 200 and d4["ok"] is True
+        r4 = d4["record"]
+        assert r4["case_id"] == "S2"
+        assert (live_dir / "campaigns" / r4["campaign_slug"] / "S2_MOSAIC_BAND").is_dir()
+        assert r4["exposure_link_analysis"]["outcome_kind"] == "UNIFORM_HOLD"
+        assert r4["exposure_link_analysis"]["public_releases"] == 0
+        assert r4["boundary_3_private_inspection"]["private_jobs_count"] == 0
+
+        # 6. Two-phase S5: freeze booking first, show groups before choice, then choose CATEGORY, then reject conflicting BAND
+        st5a, d5a = _post_action({"action": "freeze_s5"})
+        assert st5a == 200 and d5a["ok"] is True
+        f5 = d5a["frozen_s5"]
+        assert f5["phase"] == "BOOKED_FROZEN_WAITING_FOR_CHOICE"
+        assert f5["frozen_booking_before_choice"]["slot_groups"] == {
+            "09": ["A", "B", "E", "G"],
+            "11": ["C", "D", "F", "H"],
+        }
+
+        st5b, d5b = _post_action({"action": "choose_s5", "branch": "CATEGORY"})
+        assert st5b == 200 and d5b["ok"] is True
+        r5 = d5b["record"]
+        assert r5["campaign_index"] == f5["campaign_index"]
+        assert r5["case_id"] == "S5"
+        assert r5["branch"] == "CATEGORY"
+        assert r5["boundary_2_independent_evaluator"]["observed_classes"] == ["AE", "BG", "CD", "FH"]
+        assert r5["alternate_branch_evidence"]["observed_classes"] == ["AB", "CD", "EG", "FH"]
+
+        st5c, d5c = _post_action({"action": "conflict_s5", "branch": "BAND"})
+        assert st5c == 409 and d5c["ok"] is False
+        assert d5c["error_code"] == "CONFLICTING_CHOICE_DENIED"
+        assert d5c["preserved_record"]["branch"] == "CATEGORY"
+
+        # 7. Contrast S6 (BOTH -> uniform HOLD)
+        st6, d6 = _post_action({"action": "run_s6_contrast"})
+        assert st6 == 200 and d6["ok"] is True
+        r6 = d6["record"]
+        assert r6["case_id"] == "S6"
+        assert r6["exposure_link_analysis"]["outcome_kind"] == "UNIFORM_HOLD"
+        assert r6["exposure_link_analysis"]["public_releases"] == 0
+
+        # 8. Separate saved replay endpoint returns SAVED_REPLAY and all 6 campaign dirs are preserved
+        with urlopen(f"{base_url}/api/replay?slug={r2['campaign_slug']}", timeout=10) as r_rep:
+            rep_obj = json.loads(r_rep.read().decode("utf-8"))
+        assert rep_obj["execution_mode"] == "SAVED_REPLAY"
+        assert len([d for d in (live_dir / "campaigns").iterdir() if d.is_dir()]) == 6
+    finally:
+        server.shutdown()
+        server.server_close()
+
 
 
 

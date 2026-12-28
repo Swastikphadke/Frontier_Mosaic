@@ -163,11 +163,6 @@ def _pinned_stratified_generated_roster_and_contracts(
                 sampled_items.append(candidate)
                 seen_case_ids.add(candidate["case_id"])
 
-    stress_item = gen_band[-1]
-    if stress_item["case_id"] not in seen_case_ids:
-        sampled_items.append(stress_item)
-        seen_case_ids.add(stress_item["case_id"])
-
     contracts = {**named, **all_gen}
     pinned_ids = [it["case_id"] for it in sampled_items]
     roster: list[tuple[str, str, str]] = []

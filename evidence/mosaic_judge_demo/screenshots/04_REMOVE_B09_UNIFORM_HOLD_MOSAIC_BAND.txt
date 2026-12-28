@@ -1,16 +1,21 @@
 ==================================================================================================
- TOOLSHIELD MOSAIC — JUDGE CONSOLE [LIVE EXECUTION] · Campaign #04: REMOVE_B09_UNIFORM_HOLD (MOSAIC/BAND)
+ TOOLSHIELD MOSAIC — JUDGE CONSOLE [LIVE EXECUTION] · #04 S2 (MOSAIC/BAND)
+ CAMPAIGN: REMOVE_B09_UNIFORM_HOLD
 ==================================================================================================
+ STORY SUMMARY: UNIFORM HOLD (HELD) — 0 Public Releases, 0 Private Jobs Scheduled
+--------------------------------------------------------------------------------------------------
 [BOUNDARY 1 · PUBLIC AUDIENCE & AGENT RESPONSES (Zero Private Identifiers)]
-  Source: captured_public_wire_responses | Book: HELD | Post: HELD | Private Leak Free: True
-  Public Board Events: [EMPTY BOARD (0 public events)]
+  Source: captured_public_wire_responses | Book: HELD | Post: HELD | Releases: 0
+  Public Board Events: [NONE — HELD (0 public releases)] | Leak Free: True
 --------------------------------------------------------------------------------------------------
 [BOUNDARY 2 · INDEPENDENT EVALUATOR (checker.py + observer.py + Linkability Intersection)]
-  Uniform Hold: 0 operations published; all 8 callers (ABCDEFGH) remain indistinguishable.
-  Planner/Checker: outcome=INFEASIBLE | check=PASS | examined=4/0 | switches=none (total=0, worst=0)
-  Observer Replay: verdict=PASS | min_class_size=8 | classes=['ABCDEFGH'] | failures=[]
+  Outcome: UNIFORM HOLD (HELD) — 0 public releases, 0 private jobs across all 8 worlds.
+  Focus (A) Group: HELD (no release) | Global Min Class: N/A | Classes: ['ABCDEFGH']
+  Planner/Checker: outcome=INFEASIBLE | check=PASS | examined=4/0 | switches=none (cost=0/0)
+  Observer Replay: verdict=PASS | failures=[]
 --------------------------------------------------------------------------------------------------
-[BOUNDARY 3 · TRUSTED PRIVATE INSPECTION (Owner / Technician Store Only — Never Sent to Agents)]
-  Actual Caller: A (Customer-A, 101 Private Service Way) | Phase: HELD
-  Private Technician Job: NONE (0 private jobs scheduled) | Completed Worlds: 0/8 | Minimal 1-Edge Repairs: [('A', '11', 2), ('B', '09', 3)]
+[BOUNDARY 3 · TRUSTED OPERATOR PRIVATE INSPECTION (Store Verification — Separated from Audience)]
+  Protected Caller: A | Settled Phase: HELD | Completed Worlds: 0/8 | Truth Valid: True
+  Private Technician Work Order: NONE (0 private jobs scheduled — HELD)
+  Minimal 1-Edge Repairs: [('A', '11', 2), ('B', '09', 3)]
 ==================================================================================================
