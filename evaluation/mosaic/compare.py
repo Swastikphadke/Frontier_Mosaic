@@ -119,24 +119,103 @@ def _independent_oracle_decision(raw_contract: dict[str, Any]) -> dict[str, Any]
     return dec
 
 
-def _expected_suite_roster(suite_name: str, root: Path) -> tuple[list[tuple[str, str, str]], dict[str, dict[str, Any]], list[str]]:
-    """Return independent expected [(case_id, arm, branch), ...], contracts map, and any roster setup errors."""
+RELEASE_SUBPROCESS_V1_ROSTER: list[tuple[str, str, str]] = [
+    ("S0", "MOSAIC", "BAND"),
+    ("S1", "MOSAIC", "BAND"),
+    ("S2", "MOSAIC", "BAND"),
+    ("S5", "MOSAIC", "BAND"),
+    ("S5", "MOSAIC", "CATEGORY"),
+    ("S6", "MOSAIC", "BOTH"),
+    ("S6_POSITIVE", "MOSAIC", "BOTH"),
+]
+
+
+def _pinned_stratified_generated_roster_and_contracts(
+    named: dict[str, dict[str, Any]],
+) -> tuple[list[tuple[str, str, str]], list[str], dict[str, dict[str, Any]]]:
+    """Deterministically compute the 15-case (30-run) stratified generated sample independently of generated_manifest.json."""
+    gen_band = gen.generate_suite(base_seed=270100, mode="BAND", include_stress_n12=True)
+    gen_either = gen.generate_suite(base_seed=270100, mode="EITHER", include_stress_n12=True)
+    gen_both = gen.generate_suite(base_seed=270100, mode="BOTH", include_stress_n12=True)
+    gen_none = gen.generate_suite(base_seed=270100, mode="NONE", include_stress_n12=False)
+
+    all_gen: dict[str, dict[str, Any]] = {}
+    for suite_list in (gen_band, gen_either, gen_both, gen_none):
+        for it in suite_list:
+            all_gen[it["case_id"]] = it["contract"]
+
+    sampled_items: list[dict[str, Any]] = []
+    seen_case_ids: set[str] = set()
+    for n_val in (4, 6, 8, 10, 12):
+        n_band = [it for it in gen_band if it["n"] == n_val and not it.get("stress")]
+        ready_it = next((it for it in n_band if it["expected_decision"]["outcome"] == "READY"), None)
+        infeas_it = next((it for it in n_band if it["expected_decision"]["outcome"] == "INFEASIBLE"), None)
+        for candidate in (ready_it, infeas_it):
+            if candidate is not None and candidate["case_id"] not in seen_case_ids:
+                sampled_items.append(candidate)
+                seen_case_ids.add(candidate["case_id"])
+
+    for extra_suite in (gen_either, gen_both, gen_none):
+        r_it = next((it for it in extra_suite if it["expected_decision"]["outcome"] == "READY" and it["n"] in {6, 8}), None)
+        i_it = next((it for it in extra_suite if it["expected_decision"]["outcome"] == "INFEASIBLE" and it["n"] in {6, 8}), None)
+        for candidate in (r_it, i_it):
+            if candidate is not None and candidate["case_id"] not in seen_case_ids:
+                sampled_items.append(candidate)
+                seen_case_ids.add(candidate["case_id"])
+
+    stress_item = gen_band[-1]
+    if stress_item["case_id"] not in seen_case_ids:
+        sampled_items.append(stress_item)
+        seen_case_ids.add(stress_item["case_id"])
+
+    contracts = {**named, **all_gen}
+    pinned_ids = [it["case_id"] for it in sampled_items]
+    roster: list[tuple[str, str, str]] = []
+    for cid in pinned_ids:
+        c_obj = contracts[cid]
+        mode = c_obj["future"]["mode"]
+        br = "NONE" if mode == "NONE" else ("BOTH" if mode == "BOTH" else "BAND")
+        for arm in ("NATIVE", "MOSAIC"):
+            roster.append((cid, arm, br))
+    return roster, pinned_ids, contracts
+
+
+def _expected_suite_roster(
+    suite_name: str,
+    root: Path,
+    *,
+    profile: str | None = None,
+    exploratory: bool = False,
+) -> tuple[str, list[tuple[str, str, str]], dict[str, dict[str, Any]], list[str]]:
+    """Return (resolved_profile, independent expected [(case_id, arm, branch), ...], contracts map, errors)."""
     named = _load_expected_contracts()
     errors: list[str] = []
 
-    if suite_name == "pilot":
-        roster = [(cid, arm, "BAND") for cid in ("S0", "S1", "S2") for arm in ctrl.PILOT_ARMS]
-        return roster, named, errors
+    target_profile = profile or suite_name
+    if target_profile in {"release", "release_subprocess", "release_subprocess_v1", "subprocess_campaign_s0_s1_s2_s5_s6"}:
+        if suite_name not in {"subprocess_campaign_s0_s1_s2_s5_s6", "release_subprocess_v1", "release_subprocess"}:
+            errors.append(f"PROFILE_SUITE_MISMATCH:release_subprocess_v1:{suite_name}")
+        return "release_subprocess_v1", list(RELEASE_SUBPROCESS_V1_ROSTER), named, errors
 
-    if suite_name == "core":
+    if target_profile == "pilot":
+        if suite_name != "pilot":
+            errors.append(f"PROFILE_SUITE_MISMATCH:pilot:{suite_name}")
+        roster = [(cid, arm, "BAND") for cid in ("S0", "S1", "S2") for arm in ctrl.PILOT_ARMS]
+        return "pilot", roster, named, errors
+
+    if target_profile == "core":
+        if suite_name != "core":
+            errors.append(f"PROFILE_SUITE_MISMATCH:core:{suite_name}")
         roster = [
             (cid, arm, "NONE" if cid == "S4" else "BAND")
             for cid in ("S0", "S1", "S2", "S3", "S4", "S7", "S8")
             for arm in ctrl.ALL_ARMS
         ]
-        return roster, named, errors
+        return "core", roster, named, errors
 
-    if suite_name == "choice":
+    if target_profile == "choice":
+        if suite_name != "choice":
+            errors.append(f"PROFILE_SUITE_MISMATCH:choice:{suite_name}")
         roster = [
             ("S5", arm, br)
             for br in ("BAND", "CATEGORY")
@@ -146,9 +225,11 @@ def _expected_suite_roster(suite_name: str, root: Path) -> tuple[list[tuple[str,
             for cid in ("S6", "S6_POSITIVE")
             for arm in ("ORD", "NATIVE", "MOSAIC")
         ]
-        return roster, named, errors
+        return "choice", roster, named, errors
 
-    if suite_name == "heldout":
+    if target_profile == "heldout":
+        if suite_name != "heldout":
+            errors.append(f"PROFILE_SUITE_MISMATCH:heldout:{suite_name}")
         roster = [
             (cid, arm, "BAND")
             for cid in ("H1", "H2", "H3", "H4", "H5")
@@ -158,40 +239,55 @@ def _expected_suite_roster(suite_name: str, root: Path) -> tuple[list[tuple[str,
             for br in ("BAND", "CATEGORY")
             for arm in ("NATIVE", "MOSAIC")
         ]
-        return roster, named, errors
+        return "heldout", roster, named, errors
 
-    if suite_name == "generated":
+    if target_profile in {"generated", "generated_stratified_v2", "generated_legacy_v1"}:
+        if suite_name != "generated":
+            errors.append(f"PROFILE_SUITE_MISMATCH:{target_profile}:{suite_name}")
         gen_man_path = root / "generated_manifest.json"
         if not gen_man_path.is_file():
-            return [], named, ["MISSING_GENERATED_MANIFEST"]
+            return "generated_stratified_v2", [], named, ["MISSING_GENERATED_MANIFEST"]
         try:
             gen_man = mf.loads_strict(gen_man_path.read_bytes())
         except mf.ManifestError:
-            return [], named, ["INVALID_GENERATED_MANIFEST"]
-        # Reconstruct all seeded generated contracts independently
-        all_gen: dict[str, dict[str, Any]] = {}
-        for mode in ("BAND", "EITHER", "BOTH", "NONE"):
-            for it in gen.generate_suite(base_seed=270100, mode=mode, include_stress_n12=(mode != "NONE")):
-                all_gen[it["case_id"]] = it["contract"]
-        contracts = {**named, **all_gen}
+            return "generated_stratified_v2", [], named, ["INVALID_GENERATED_MANIFEST"]
 
-        sample_ids = gen_man.get("executed_case_ids")
-        if isinstance(sample_ids, list) and sample_ids:
-            roster = []
-            for cid in sample_ids:
-                c_obj = contracts.get(cid)
-                mode = c_obj["future"]["mode"] if c_obj else "BAND"
-                br = "NONE" if mode == "NONE" else ("BOTH" if mode == "BOTH" else "BAND")
-                for arm in ("NATIVE", "MOSAIC"):
-                    roster.append((cid, arm, br))
-            return roster, contracts, errors
+        v2_roster, v2_ids, contracts = _pinned_stratified_generated_roster_and_contracts(named)
+        legacy_ids = [f"EVAL_BAND_N04_{j:02d}" for j in range(10)]
+        legacy_roster = [(cid, arm, "BAND") for cid in legacy_ids for arm in ("NATIVE", "MOSAIC")]
 
-        # Default legacy 10-case generated roster (EVAL_BAND_N04_00..09)
-        default_ids = [f"EVAL_BAND_N04_{j:02d}" for j in range(10)]
-        roster = [(cid, arm, "BAND") for cid in default_ids for arm in ("NATIVE", "MOSAIC")]
-        return roster, contracts, errors
+        is_legacy_v1 = (
+            target_profile == "generated_legacy_v1"
+            or (
+                profile is None
+                and "executed_case_ids" not in gen_man
+                and (root / "EVAL_BAND_N04_01_MOSAIC_BAND").is_dir()
+            )
+        )
+        if is_legacy_v1:
+            if "executed_case_ids" in gen_man and gen_man.get("executed_case_ids") != legacy_ids:
+                errors.append("GENERATED_MANIFEST_SAMPLE_MISMATCH")
+            return "generated_legacy_v1", legacy_roster, contracts, errors
 
-    # Single or ad-hoc test suite: derive from subdirs on disk but require non-empty and exact match with summary
+        if gen_man.get("executed_case_ids") != v2_ids:
+            errors.append("GENERATED_MANIFEST_SAMPLE_MISMATCH")
+        return "generated_stratified_v2", v2_roster, contracts, errors
+
+    if not exploratory:
+        # Never silently fall back to a weaker ad-hoc profile when exploratory=False!
+        errors.append(f"UNTRUSTED_OR_RENAMED_SUITE_PROFILE:{target_profile}")
+        # If any manifest on disk indicates subprocess campaign, still enforce release_subprocess_v1 roster
+        for sub in sorted(root.iterdir()):
+            if sub.is_dir() and (sub / "manifest.json").is_file():
+                try:
+                    m = mf.loads_strict((sub / "manifest.json").read_bytes())
+                    if m.get("wrapper_constants", {}).get("session_mode") in {"subprocess", "subprocess_per_caller"}:
+                        return "release_subprocess_v1", list(RELEASE_SUBPROCESS_V1_ROSTER), named, errors
+                except Exception:
+                    pass
+        return "untrusted", list(RELEASE_SUBPROCESS_V1_ROSTER), named, errors
+
+    # Explicit exploratory mode (--exploratory / exploratory=True): derive from subdirs on disk
     all_gen_fallback: dict[str, dict[str, Any]] = {}
     for mode in ("BAND", "EITHER", "BOTH", "NONE"):
         for it in gen.generate_suite(base_seed=260100, mode=mode, include_stress_n12=False):
@@ -209,7 +305,7 @@ def _expected_suite_roster(suite_name: str, root: Path) -> tuple[list[tuple[str,
                     contracts[str(m["scenario"])] = m["contract"]
             except Exception:
                 errors.append(f"UNPARSEABLE_MANIFEST:{sub.name}")
-    return disk_roster, contracts, errors
+    return "exploratory_untrusted", disk_roster, contracts, errors
 
 
 def _expected_final_groups(
@@ -251,6 +347,8 @@ def _expected_final_groups(
 def compare_evidence_root(
     evidence_dir: str | Path,
     *,
+    profile: str | None = None,
+    exploratory: bool = False,
     write_output: bool | None = None,
 ) -> dict[str, Any]:
     """Independently audit all world captures, digests, rosters, and private truth files in evidence_dir."""
@@ -274,6 +372,16 @@ def compare_evidence_root(
             "checked_runs": 0,
         }
 
+    if not isinstance(suite_data, dict):
+        return {
+            "v": 1,
+            "verdict": "FAIL",
+            "failures": ["INVALID_SUITE_SUMMARY_JSON"],
+            "checked_runs": 0,
+        }
+
+    allowed_suite_keys = {"v", "suite", "transport", "session_mode", "profile", "total_runs", "runs"}
+    extra_suite_keys = sorted(set(suite_data.keys()) - allowed_suite_keys)
     runs = suite_data.get("runs", [])
     if not isinstance(runs, list) or not runs:
         return {
@@ -284,8 +392,14 @@ def compare_evidence_root(
         }
 
     suite_name = str(suite_data.get("suite", "unknown"))
-    expected_roster, expected_contracts, roster_errors = _expected_suite_roster(suite_name, root)
+    resolved_profile, expected_roster, expected_contracts, roster_errors = _expected_suite_roster(
+        suite_name, root, profile=profile, exploratory=exploratory
+    )
     failures: list[str] = list(roster_errors)
+    if extra_suite_keys:
+        failures.append(f"EXTRA_SUITE_SUMMARY_KEYS:{','.join(extra_suite_keys)}")
+    if "total_runs" in suite_data and suite_data.get("total_runs") != len(expected_roster):
+        failures.append(f"SUITE_TOTAL_RUNS_MISMATCH:{suite_data.get('total_runs')}!={len(expected_roster)}")
 
     # 1. Check summary runs vs expected roster (catches omitted or extra runs!)
     summary_by_key: dict[tuple[str, str, str], dict[str, Any]] = {}
@@ -338,6 +452,14 @@ def compare_evidence_root(
             or manifest_obj.get("branch") != branch
         ):
             failures.append(f"MANIFEST_HEADER_MISMATCH:{case_id}:{arm}:{branch}")
+
+        if resolved_profile == "release_subprocess_v1":
+            wc = manifest_obj.get("wrapper_constants", {})
+            if (
+                manifest_obj.get("transport") != "stdio"
+                or wc.get("session_mode") not in {"subprocess", "subprocess_per_caller"}
+            ):
+                failures.append(f"MANIFEST_SESSION_MODE_NOT_SUBPROCESS:{case_id}:{arm}:{branch}")
 
         # Verify contract against expected fixture contract and recompute digests
         contract_dict = manifest_obj["contract"]
@@ -429,6 +551,21 @@ def compare_evidence_root(
                 reverified_truth_all_valid = False
                 failures.append(f"MISSING_WORLD_FILES:{case_id}:{arm}:{branch}:{wid}")
                 continue
+            if resolved_profile == "release_subprocess_v1":
+                s_file = w_dir / "mcp_sessions.jsonl"
+                expected_sess_len = 7 if case_id == "S5" else 6
+                if not s_file.is_file():
+                    failures.append(f"MISSING_MCP_SESSIONS_FILE:{case_id}:{arm}:{branch}:{wid}")
+                else:
+                    try:
+                        s_rows = mf.load_jsonl(s_file)
+                        if (
+                            len(s_rows) != expected_sess_len
+                            or any(sr.get("session_mode") != "subprocess" or sr.get("exit_code") != 0 for sr in s_rows)
+                        ):
+                            failures.append(f"INVALID_SUBPROCESS_SESSIONS:{case_id}:{arm}:{branch}:{wid}")
+                    except mf.ManifestError:
+                        failures.append(f"CORRUPTED_MCP_SESSIONS_JSON:{case_id}:{arm}:{branch}:{wid}")
             try:
                 settled_truth = mf.loads_strict(t_file.read_bytes())
                 pub_records = mf.load_jsonl(p_file)
@@ -598,6 +735,7 @@ def compare_evidence_root(
     out = {
         "v": 1,
         "suite": suite_name,
+        "profile": resolved_profile,
         "verdict": verdict,
         "checked_runs": len(run_reports),
         "failures": unique_failures,
@@ -613,6 +751,26 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Compare and verify Mosaic evaluation outputs")
     parser.add_argument("evidence_dir", nargs="?", help="Path to evidence directory")
     parser.add_argument("--evidence-dir", dest="evidence_dir_flag", help="Path to evidence directory")
+    parser.add_argument(
+        "--profile",
+        choices=[
+            "pilot",
+            "core",
+            "choice",
+            "heldout",
+            "generated",
+            "generated_stratified_v2",
+            "generated_legacy_v1",
+            "release_subprocess_v1",
+        ],
+        default=None,
+        help="Bind verification to a specific trusted profile independent of suite_summary.json",
+    )
+    parser.add_argument(
+        "--exploratory",
+        action="store_true",
+        help="Explicitly allow ad-hoc exploratory directory comparison without a fixed benchmark profile",
+    )
     parser.add_argument("--write", action="store_true", help="Write comparison.json into evidence_dir")
     ns = parser.parse_args(argv if argv is not None else sys.argv[1:])
 
@@ -620,7 +778,12 @@ def main(argv: list[str] | None = None) -> int:
     if not target:
         parser.error("Must specify evidence_dir (positionally or via --evidence-dir)")
 
-    res = compare_evidence_root(target, write_output=True if ns.write else None)
+    res = compare_evidence_root(
+        target,
+        profile=ns.profile,
+        exploratory=ns.exploratory,
+        write_output=True if ns.write else None,
+    )
     print(mf.dumps_canonical(res))
     return 0 if res["verdict"] == "PASS" else 1
 

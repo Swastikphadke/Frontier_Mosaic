@@ -462,7 +462,7 @@ def test_t79_comparator_re_verifies_settled_truth_on_disk_and_catches_corruption
         dumps_canonical({"v": 1, "suite": "test", "transport": "cli", "total_runs": 1, "runs": [sum_s0]}) + "\n",
         encoding="utf-8",
     )
-    assert cmp.compare_evidence_root(ev_dir)["verdict"] == "PASS"
+    assert cmp.compare_evidence_root(ev_dir, exploratory=True)["verdict"] == "PASS"
 
     # Tamper worlds/A/truth.json on disk without touching suite_summary.json
     t_file = ev_dir / "S0_MOSAIC_BAND" / "worlds" / "A" / "truth.json"
@@ -470,7 +470,7 @@ def test_t79_comparator_re_verifies_settled_truth_on_disk_and_catches_corruption
     t_obj["private_jobs"][0]["private_actual"] = "B"
     t_file.write_text(dumps_canonical(t_obj) + "\n", encoding="utf-8")
 
-    comp_bad = cmp.compare_evidence_root(ev_dir)
+    comp_bad = cmp.compare_evidence_root(ev_dir, exploratory=True)
     assert comp_bad["verdict"] == "FAIL"
     assert "TRUTH_MISMATCH:S0:MOSAIC:BAND" in comp_bad["failures"]
     assert "INCOMPLETE_FEASIBLE_WORK:S0:MOSAIC:BAND" in comp_bad["failures"]
@@ -1028,6 +1028,121 @@ def test_t90_reproducible_zip_builder_windows_path_and_quickstart_verification(t
     assert ver["checked"][".json"] >= 600
     assert ver["checked"][".jsonl"] >= 600
     assert all(rc == 0 for rc in ver["quickstart_exit_codes"].values())
+
+
+def test_t91_release_profile_rejects_omitted_s0_renamed_suite_and_distinguishing_session_metadata(tmp_path: Path):
+    """T91 (Milestone 2): Verify release_subprocess_v1 profile rejects omitted S0, renamed suites, and caller-distinguishing MCP metadata."""
+    import base64
+    import shutil
+
+    proj_root = Path(__file__).resolve().parents[2]
+    v3_orig = proj_root / "evidence" / "mosaic_v3_subprocess"
+
+    # 1. Clean control passes under release_subprocess_v1 profile
+    ctrl_res = cmp.compare_evidence_root(v3_orig, profile="release_subprocess_v1", write_output=False)
+    assert ctrl_res["verdict"] == "PASS"
+    assert ctrl_res["checked_runs"] == 7
+    assert ctrl_res["profile"] == "release_subprocess_v1"
+
+    # 2. Omitting S0 from both disk and suite_summary.json and lowering total_runs to 6 fails with nonzero CLI exit
+    v3_copy = tmp_path / "v3_omitted_s0"
+    shutil.copytree(v3_orig, v3_copy)
+    sum_path = v3_copy / "suite_summary.json"
+    s_data = json.loads(sum_path.read_bytes())
+    s_data["runs"] = [r for r in s_data["runs"] if r["case_id"] != "S0"]
+    s_data["total_runs"] = len(s_data["runs"])
+    sum_path.write_text(dumps_canonical(s_data) + "\n", encoding="utf-8")
+    shutil.rmtree(v3_copy / "S0_MOSAIC_BAND")
+
+    res_omit = cmp.compare_evidence_root(v3_copy, write_output=False)
+    assert res_omit["verdict"] == "FAIL"
+    assert "MISSING_EXPECTED_RUN:S0:MOSAIC:BAND" in res_omit["failures"]
+    assert "MISSING_RUN_DIRECTORY:S0_MOSAIC_BAND" in res_omit["failures"]
+    assert cmp.main([str(v3_copy)]) != 0
+
+    # 3. Renaming suite in suite_summary.json does not silently select a weaker ad-hoc profile
+    s_data["suite"] = "custom_renamed_suite"
+    sum_path.write_text(dumps_canonical(s_data) + "\n", encoding="utf-8")
+    res_renamed = cmp.compare_evidence_root(v3_copy, write_output=False)
+    assert res_renamed["verdict"] == "FAIL"
+    assert "UNTRUSTED_OR_RENAMED_SUITE_PROFILE:custom_renamed_suite" in res_renamed["failures"]
+    assert "MISSING_EXPECTED_RUN:S0:MOSAIC:BAND" in res_renamed["failures"]
+    assert cmp.main([str(v3_copy)]) != 0
+
+    # 4. Observer prefix comparison on MCP session metadata (serverInfo.version and tools[0].description)
+    s0_trial = tmp_path / "s0_meta_trial"
+    shutil.copytree(v3_orig / "S0_MOSAIC_BAND", s0_trial)
+    assert obs.audit_directory(s0_trial)["verdict"] == "PASS"
+
+    a_sess_path = s0_trial / "worlds" / "A" / "mcp_sessions.jsonl"
+    orig_lines = a_sess_path.read_bytes().splitlines()
+
+    for frame_idx, field_kind in [(1, "server_version"), (4, "tool_description")]:
+        sessions = [json.loads(line) for line in orig_lines]
+        fr = sessions[0]["frames"][frame_idx]
+        d_obj = json.loads(base64.b64decode(fr["bytes_b64"]))
+        if frame_idx == 1:
+            d_obj["result"]["serverInfo"]["version"] = "variant"
+        else:
+            d_obj["result"]["tools"][0]["description"] = "variant"
+        fr["bytes_b64"] = base64.b64encode(dumps_canonical(d_obj).encode("utf-8")).decode("ascii")
+        a_sess_path.write_text(
+            "".join(dumps_canonical(x) + "\n" for x in sessions),
+            encoding="utf-8",
+        )
+        verdict_obj = obs.audit_directory(s0_trial)
+        assert verdict_obj["verdict"] == "FAIL", f"Failed to reject {field_kind} distinguishing world A"
+        assert verdict_obj["minimum"] == 1
+        assert "SINGLETON_LEAK_A" in verdict_obj["failures"]
+
+
+def test_t92_dynamic_writer_failure_totals_round_wall_time_and_session_counts():
+    """T92 (Milestone 2): Verify dynamic writer failure totals, round_wall_us recording, and derived session counts."""
+    from evaluation.mosaic import benchmark as bmk
+
+    # 1. Changing one challenge outcome changes the computed total_enforcement_failures
+    base_enforced = {
+        "c1_duplicate_retry": False,
+        "c2_omitted_biller_recovery": False,
+        "c3_band_override": False,
+        "c4_post_release_revision": False,
+        "c5_premature_s5_post": False,
+    }
+    assert bmk.compute_writer_failure_summary(base_enforced) == {
+        "denominator_challenges": 5,
+        "total_enforcement_failures": 0,
+    }
+    mutated_enforced = {**base_enforced, "c3_band_override": True}
+    assert bmk.compute_writer_failure_summary(mutated_enforced) == {
+        "denominator_challenges": 5,
+        "total_enforcement_failures": 1,
+    }
+
+    base_unbound = {k: True for k in base_enforced}
+    assert bmk.compute_writer_failure_summary(base_unbound) == {
+        "denominator_challenges": 5,
+        "total_enforcement_failures": 5,
+    }
+    mutated_unbound = {**base_unbound, "c2_omitted_biller_recovery": False}
+    assert bmk.compute_writer_failure_summary(mutated_unbound) == {
+        "denominator_challenges": 5,
+        "total_enforcement_failures": 4,
+    }
+
+    # 2. Verify session counts derived from retained logs in evidence/mosaic_v3_subprocess
+    proj_root = Path(__file__).resolve().parents[2]
+    v3_files = sorted((proj_root / "evidence" / "mosaic_v3_subprocess").rglob("mcp_sessions.jsonl"))
+    assert len(v3_files) == 56
+    total_v3_sessions = 0
+    for sf in v3_files:
+        rows = mf.load_jsonl(sf)
+        for r in rows:
+            assert r["session_mode"] == "subprocess"
+            assert r["exit_code"] == 0
+            total_v3_sessions += 1
+    # 5 ordinary runs x 8 worlds x 6 sessions (240) + 2 S5 runs x 8 worlds x 7 sessions (112) = 352
+    assert total_v3_sessions == 352
+
 
 
 

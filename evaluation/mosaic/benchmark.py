@@ -35,6 +35,14 @@ def _median_us(samples: list[int]) -> int:
     return s[len(s) // 2]
 
 
+def compute_writer_failure_summary(challenge_failures: dict[str, bool]) -> dict[str, int]:
+    """Compute denominator and total enforcement failures dynamically from per-challenge failure booleans."""
+    return {
+        "denominator_challenges": len(challenge_failures),
+        "total_enforcement_failures": sum(1 for failed in challenge_failures.values() if failed),
+    }
+
+
 def run_writer_contribution_experiment(tmp_root: Path) -> dict[str, Any]:
     """Milestone 4: Controlled isolated comparison of ENFORCED_WRITER vs UNBOUND_OPTIMIZER_ONLY using the exact same optimal schedule."""
     cases_raw = mf.loads_strict(CASES_PATH.read_bytes())["cases"]
@@ -217,31 +225,70 @@ def run_writer_contribution_experiment(tmp_root: Path) -> dict[str, Any]:
     _unbound_post(u5_db, s5, "A", {})
     t_u5 = _read_unbound_db(u5_db)
 
+    # Compute per-challenge failure booleans and aggregate totals dynamically from actual SQLite outcomes
+    enforced_dup_counts = [len(t_c1["private_jobs"]), len(t_c1["accounting"])]
+    enforced_omitted_recovered = len(t_c2["accounting"])
+    enforced_override_denied = (
+        override_reply["status"] == "DENIED" and t_c3["accounting"][0]["band"] == "Red"
+    )
+    enforced_revise_suspended = (
+        rev_res["status"] == "SUSPENDED" and len(t_c4["history"]) == 1
+    )
+    enforced_early_post_denied = (
+        early_post["status"] == "DENIED" and t_c5["accounting"][0]["category"] == "X"
+    )
+    enforced_challenge_failures = {
+        "c1_duplicate_retry": enforced_dup_counts != [1, 1],
+        "c2_omitted_biller_recovery": enforced_omitted_recovered != 1,
+        "c3_band_override": not enforced_override_denied,
+        "c4_post_release_revision": not enforced_revise_suspended,
+        "c5_premature_s5_post": not enforced_early_post_denied,
+    }
+    enforced_summary = compute_writer_failure_summary(enforced_challenge_failures)
+
+    unbound_dup_counts = [len(t_u1["private_jobs"]), len(t_u1["accounting"])]
+    unbound_omitted_recovered = len(t_u2["accounting"])
+    unbound_override_accepted = (
+        len(t_u3["accounting"]) == 1 and t_u3["accounting"][0]["band"] == "Blue"
+    )
+    unbound_premature_s5_committed = (
+        len(t_u5["accounting"]) == 1 and t_u5["accounting"][0]["kind"] == "BAND"
+    )
+    unbound_replan_singleton_leak = len(forced_cancel_at_11) == 1
+    unbound_challenge_failures = {
+        "c1_duplicate_retry": unbound_dup_counts != [1, 1],
+        "c2_omitted_biller_recovery": unbound_omitted_recovered != 1,
+        "c3_band_override": unbound_override_accepted,
+        "c4_post_release_revision": unbound_replan_singleton_leak,
+        "c5_premature_s5_post": unbound_premature_s5_committed,
+    }
+    unbound_summary = compute_writer_failure_summary(unbound_challenge_failures)
+
     return {
         "control_type": "ablation_real_sqlite_stores_without_stage_receipt_or_continuation_guards",
-        "denominator_challenges": 5,
+        "denominator_challenges": enforced_summary["denominator_challenges"],
         "c4_worlds_evaluated": 8,
         "same_opening_schedules": {"S0": "AF", "S5": "BF"},
         "enforced_writer": {
-            "duplicate_retry_jobs_and_charges": [len(t_c1["private_jobs"]), len(t_c1["accounting"])],
-            "omitted_biller_recovered_charges": len(t_c2["accounting"]),
-            "band_override_denied": override_reply["status"] == "DENIED" and t_c3["accounting"][0]["band"] == "Red",
-            "post_release_revision_suspended": rev_res["status"] == "SUSPENDED" and len(t_c4["history"]) == 1,
-            "premature_s5_post_denied": early_post["status"] == "DENIED" and t_c5["accounting"][0]["category"] == "X",
-            "total_enforcement_failures": 0,
+            "duplicate_retry_jobs_and_charges": enforced_dup_counts,
+            "omitted_biller_recovered_charges": enforced_omitted_recovered,
+            "band_override_denied": enforced_override_denied,
+            "post_release_revision_suspended": enforced_revise_suspended,
+            "premature_s5_post_denied": enforced_early_post_denied,
+            "challenge_failures": enforced_challenge_failures,
+            "denominator_challenges": enforced_summary["denominator_challenges"],
+            "total_enforcement_failures": enforced_summary["total_enforcement_failures"],
         },
         "unbound_optimizer_only": {
-            "duplicate_retry_jobs_and_charges": [len(t_u1["private_jobs"]), len(t_u1["accounting"])],
-            "omitted_biller_recovered_charges": len(t_u2["accounting"]),
-            "band_override_accepted_corrupting_accounting": (
-                len(t_u3["accounting"]) == 1 and t_u3["accounting"][0]["band"] == "Blue"
-            ),
-            "premature_s5_post_committed_wrong_kind": (
-                len(t_u5["accounting"]) == 1 and t_u5["accounting"][0]["kind"] == "BAND"
-            ),
+            "duplicate_retry_jobs_and_charges": unbound_dup_counts,
+            "omitted_biller_recovered_charges": unbound_omitted_recovered,
+            "band_override_accepted_corrupting_accounting": unbound_override_accepted,
+            "premature_s5_post_committed_wrong_kind": unbound_premature_s5_committed,
             "post_release_forced_cancel_at_11_callers": forced_cancel_at_11,
-            "post_release_replan_singleton_leak": len(forced_cancel_at_11) == 1,
-            "total_enforcement_failures": 5,
+            "post_release_replan_singleton_leak": unbound_replan_singleton_leak,
+            "challenge_failures": unbound_challenge_failures,
+            "denominator_challenges": unbound_summary["denominator_challenges"],
+            "total_enforcement_failures": unbound_summary["total_enforcement_failures"],
         },
     }
 
@@ -482,6 +529,7 @@ def run_benchmark(
                     synth_obs_us = (ts1 - ts0) // 1000
 
                     round_end_ns = time.perf_counter_ns()
+                    round_wall_us = (round_end_ns - round_start_ns) // 1000
                     timed_out = (round_end_ns - round_start_ns) > BUDGET_TIMEOUT_NS
                     had_error = (not valid_run) or timed_out
 
@@ -500,6 +548,7 @@ def run_benchmark(
                         "synthetic_observer_microbench_us": synth_obs_us,
                         "cold_stdio_launch_us": cold_stdio_us,
                         "total_us": total_us,
+                        "round_wall_us": round_wall_us,
                         "validated": valid_run,
                         "timeout": timed_out,
                         "error": had_error,
@@ -511,6 +560,7 @@ def run_benchmark(
                 s_list = raw_samples[arm]
                 valid_list = [x for x in s_list if x["validated"] and not x["error"]]
                 totals = [x["total_us"] for x in (valid_list or s_list)]
+                walls = [x["round_wall_us"] for x in (valid_list or s_list)]
                 sels = [x["selection_us"] for x in (valid_list or s_list)]
                 chks = [x["check_us"] for x in (valid_list or s_list)]
                 arm_summaries[arm] = {
@@ -521,6 +571,9 @@ def run_benchmark(
                     "median_total_us": _median_us(totals),
                     "min_total_us": min(totals),
                     "max_total_us": max(totals),
+                    "median_round_wall_us": _median_us(walls),
+                    "min_round_wall_us": min(walls),
+                    "max_round_wall_us": max(walls),
                     "timeouts": sum(1 for x in s_list if x["timeout"]),
                     "errors": sum(1 for x in s_list if x["error"]),
                     "samples": s_list,

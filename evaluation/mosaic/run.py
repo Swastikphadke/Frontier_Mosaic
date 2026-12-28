@@ -471,6 +471,7 @@ def run_suite(
                         transport=transport,
                         branch="BAND",
                         campaign="heldout",
+                        use_subprocess=use_subprocess,
                     )
                 )
         for br in ("BAND", "CATEGORY"):
@@ -484,6 +485,7 @@ def run_suite(
                         transport=transport,
                         branch=br,
                         campaign="heldout",
+                        use_subprocess=use_subprocess,
                     )
                 )
     elif suite == "generated":

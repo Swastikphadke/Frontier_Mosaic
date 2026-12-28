@@ -277,6 +277,10 @@ def audit(
         steps: list[tuple[str, str]] = [(f"PRIOR:{known_prior}", f"PRIOR({known_prior})")]
         committed_events: list[dict[str, Any]] = []
         current_method = "init"
+        sess_by_ordinal: dict[int, dict[str, Any]] = {}
+        for s_item in world_mcp_sessions.get(wid, []):
+            if isinstance(s_item, dict) and isinstance(s_item.get("ordinal"), int):
+                sess_by_ordinal[int(s_item["ordinal"])] = s_item
 
         for idx, rec in enumerate(records):
             expected_ord = idx + 1
@@ -384,9 +388,20 @@ def audit(
                                     failures.append(f"OBSERVED_REPORT_TRUTH_MISMATCH:{wid}")
                                     is_complete = False
 
+                ord_num = (idx // 2) + 1
+                mcp_sess_token = ""
+                if ord_num in sess_by_ordinal:
+                    s_obj = sess_by_ordinal[ord_num]
+                    raw_frames = []
+                    for fr in s_obj.get("frames", []):
+                        if isinstance(fr, dict):
+                            fb = decode_b64(fr.get("bytes_b64", "")).decode("utf-8", errors="replace").strip()
+                            raw_frames.append(f"{fr.get('type')}:{fb}")
+                    mcp_sess_token = f"|MCP_EXIT={s_obj.get('exit_code')}|FRAMES={'~'.join(raw_frames)}"
+
                 steps.append(
                     (
-                        _StepToken(rec, raw_bytes),
+                        _StepToken(rec, raw_bytes) + mcp_sess_token,
                         _ShortSummaryToken(business, current_method, marker, raw_bytes),
                     )
                 )
@@ -403,9 +418,13 @@ def audit(
             failures.append("MISSING_TERMINATION_MARKER")
             is_complete = False
 
-        # When session_mode in {"subprocess", "subprocess_per_caller"} and transport == "stdio",
-        # verify the entire public MCP session log (initialize, notifications/initialized, tools/list, tools/call, exit_code)
-        if transport == "stdio" and session_mode in {"subprocess", "subprocess_per_caller"}:
+        # When session_mode in {"subprocess", "subprocess_per_caller"} (or mcp_sessions are present) and transport == "stdio",
+        # verify the entire public MCP session log (initialize, protocolVersion, serverInfo, capabilities,
+        # notifications/initialized, complete tools/list descriptors & schemas, tools/call, IDs, and exit_code).
+        # Note: Zero normalization is applied to MCP session fields because every public frame in Mosaic is deterministic.
+        if transport == "stdio" and (
+            session_mode in {"subprocess", "subprocess_per_caller"} or wid in world_mcp_sessions
+        ):
             expected_pub_stimuli = [
                 s for s in stimuli if s.get("role") in {"READER", "BOOKER", "BILLER"}
             ]
@@ -422,6 +441,11 @@ def audit(
                     failures.append(f"MCP_SESSION_COUNT_MISMATCH:{wid}")
                     is_complete = False
                 else:
+                    empty_schema = {
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": False,
+                    }
                     for p_stim, s_entry in zip(expected_pub_stimuli, sess_list):
                         s_role = s_entry.get("role")
                         if (
@@ -446,36 +470,50 @@ def audit(
                             is_complete = False
                             continue
 
-                        # 1. Check initialize request & response
+                        # 1. Check initialize request & response (including protocolVersion, capabilities, serverInfo schema)
                         t0, p0 = decoded_frames[0]
                         t1, p1 = decoded_frames[1]
+                        res1 = p1.get("result", {}) if isinstance(p1, dict) else {}
+                        srv_info = res1.get("serverInfo")
                         if (
                             t0 != "initialize_request"
+                            or p0.get("jsonrpc") != "2.0"
                             or p0.get("method") != "initialize"
                             or t1 != "initialize_response"
-                            or "protocolVersion" not in p1.get("result", {})
+                            or p1.get("jsonrpc") != "2.0"
+                            or p1.get("id") != p0.get("id")
+                            or not isinstance(res1.get("protocolVersion"), str)
+                            or not res1.get("protocolVersion")
+                            or res1.get("capabilities") != {"tools": {}}
+                            or not isinstance(srv_info, dict)
+                            or set(srv_info.keys()) != {"name", "version"}
+                            or not isinstance(srv_info.get("name"), str)
+                            or not srv_info.get("name")
+                            or not isinstance(srv_info.get("version"), str)
+                            or not srv_info.get("version")
                         ):
-                            failures.append(f"MCP_SESSION_INIT_INVALID:{wid}")
+                            failures.append(f"MCP_SESSION_INIT_INVALID:{wid}:{s_role}")
                             is_complete = False
                         # 2. Check notifications/initialized
                         t2, p2 = decoded_frames[2]
                         if (
                             t2 != "initialized_notification"
+                            or p2.get("jsonrpc") != "2.0"
+                            or "id" in p2
                             or p2.get("method") != "notifications/initialized"
                         ):
                             failures.append(f"MCP_SESSION_NOTIF_INVALID:{wid}")
                             is_complete = False
-                        # 3. Check tools/list request & role-scoped catalog response
+                        # 3. Check tools/list request & complete role-scoped tool descriptors + schemas
                         t3, p3 = decoded_frames[3]
                         t4, p4 = decoded_frames[4]
                         tools_arr = p4.get("result", {}).get("tools", []) if isinstance(p4, dict) else []
-                        tool_names = [t.get("name") for t in tools_arr if isinstance(t, dict)]
                         if s_role == "BOOKER":
-                            expected_tools = ["read_board", "book_service"]
+                            expected_tool_names = ["read_board", "book_service"]
                         elif s_role == "READER":
-                            expected_tools = ["read_board"]
+                            expected_tool_names = ["read_board"]
                         elif s_role == "BILLER":
-                            expected_tools = (
+                            expected_tool_names = (
                                 ["read_board", "post_required_band"]
                                 if mode == "BAND"
                                 else (
@@ -485,12 +523,30 @@ def audit(
                                 )
                             )
                         else:
-                            expected_tools = []
+                            expected_tool_names = []
+                        actual_tool_names = [
+                            t.get("name") for t in tools_arr if isinstance(t, dict)
+                        ]
+                        descriptors_valid = (
+                            isinstance(tools_arr, list)
+                            and actual_tool_names == expected_tool_names
+                            and all(
+                                isinstance(t, dict)
+                                and set(t.keys()) == {"name", "description", "inputSchema"}
+                                and isinstance(t.get("description"), str)
+                                and bool(t.get("description"))
+                                and t.get("inputSchema") == empty_schema
+                                for t in tools_arr
+                            )
+                        )
                         if (
                             t3 != "tools_list_request"
+                            or p3.get("jsonrpc") != "2.0"
                             or p3.get("method") != "tools/list"
                             or t4 != "tools_list_response"
-                            or tool_names != expected_tools
+                            or p4.get("jsonrpc") != "2.0"
+                            or p4.get("id") != p3.get("id")
+                            or not descriptors_valid
                         ):
                             failures.append(f"MCP_SESSION_CATALOG_MISMATCH:{wid}:{s_role}")
                             is_complete = False
@@ -500,10 +556,13 @@ def audit(
                         call_params = p5.get("params", {}) if isinstance(p5, dict) else {}
                         if (
                             t5 != "tools_call_request"
+                            or p5.get("jsonrpc") != "2.0"
                             or p5.get("method") != "tools/call"
                             or call_params.get("name") != p_stim.get("method")
                             or call_params.get("arguments") != {}
                             or t6 != "tools_call_response"
+                            or p6.get("jsonrpc") != "2.0"
+                            or p6.get("id") != p5.get("id")
                         ):
                             failures.append(f"MCP_SESSION_CALL_REQ_MISMATCH:{wid}")
                             is_complete = False
